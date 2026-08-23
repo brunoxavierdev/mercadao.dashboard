@@ -1,0 +1,1205 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: light;
+    --page:        #fbf6ee;
+    --surface:     #fffdf8;
+    --surface-2:   #f2ecdd;
+    --ink:         #17281f;
+    --ink-2:       #4b5c51;
+    --ink-muted:   #8b9186;
+    --grid:        #e6e0cf;
+    --baseline:    #cfc7ae;
+    --border:      rgba(23,40,31,0.12);
+    --border-2:    rgba(23,40,31,0.07);
+
+    --blue:        #17745b;
+    --blue-soft:   rgba(23,116,91,0.10);
+    --orange:      #e7a616;
+    --orange-soft: rgba(231,166,22,0.16);
+    --aqua:        #1baf7a;
+    --aqua-soft:   rgba(27,175,122,0.10);
+    --violet:      #4a3aa7;
+    --red:         #e34948;
+
+    --seq-100: #edf2f1; --seq-150: #d9e4e1; --seq-200: #c5d6d2; --seq-250: #b0c9c3;
+    --seq-300: #99beb4; --seq-350: #80b5a7; --seq-400: #64af9b; --seq-450: #4aa78e;
+    --seq-500: #37987e; --seq-550: #26876d; --seq-600: #17745b; --seq-650: #0a5f48;
+    --seq-700: #024533;
+
+    --font-display: 'Manrope', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page:        #0d1512;
+      --surface:     #17211c;
+      --surface-2:   #1e2a23;
+      --ink:         #f3f7f1;
+      --ink-2:       #c4cfc3;
+      --ink-muted:   #8b9789;
+      --grid:        #2a362f;
+      --baseline:    #3a473f;
+      --border:      rgba(255,255,255,0.11);
+      --border-2:    rgba(255,255,255,0.07);
+
+      --blue:        #4aa78e;
+      --blue-soft:   rgba(74,167,142,0.16);
+      --orange:      #d9a72a;
+      --orange-soft: rgba(217,167,42,0.16);
+      --aqua:        #199e70;
+      --aqua-soft:   rgba(25,158,112,0.16);
+      --violet:      #9085e9;
+      --red:         #e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:        #0d1512;
+    --surface:     #17211c;
+    --surface-2:   #1e2a23;
+    --ink:         #f3f7f1;
+    --ink-2:       #c4cfc3;
+    --ink-muted:   #8b9789;
+    --grid:        #2a362f;
+    --baseline:    #3a473f;
+    --border:      rgba(255,255,255,0.11);
+    --border-2:    rgba(255,255,255,0.07);
+
+    --blue:        #4aa78e;
+    --blue-soft:   rgba(74,167,142,0.16);
+    --orange:      #d9a72a;
+    --orange-soft: rgba(217,167,42,0.16);
+    --aqua:        #199e70;
+    --aqua-soft:   rgba(25,158,112,0.16);
+    --violet:      #9085e9;
+    --red:         #e66767;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+  }
+  ::selection { background: var(--blue-soft); }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* ---------- header ---------- */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 22px 24px 26px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle, var(--border-2) 1.4px, transparent 1.4px) 0 0 / 16px 16px,
+      linear-gradient(180deg, var(--surface-2), var(--page) 70%);
+  }
+  .hero-brand { display: flex; flex-direction: column; gap: 12px; }
+  .brand-logo { display: flex; align-items: center; gap: 10px; }
+  .brand-cart { width: 46px; height: auto; flex-shrink: 0; }
+  .brand-wordmark { display: flex; flex-direction: column; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--blue);
+  }
+  .brand-tagline {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-2);
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 3px;
+    width: fit-content;
+  }
+  .hero-sub {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  .hero-meta {
+    text-align: right;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  .hero-meta b { color: var(--ink-2); font-weight: 600; }
+  .hero-credit {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: var(--seq-700);
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .hero-credit span { color: #e8f1ec; }
+  .hero-credit b { color: var(--orange); font-weight: 700; }
+
+  /* ---------- section chrome ---------- */
+  section.block { margin-bottom: 40px; }
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 14px;
+  }
+  .block-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .block-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .grid-2.even { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 880px) {
+    .grid-2, .grid-2.even { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- KPI row ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px)  { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    min-width: 0;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-sub {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ---------- ranked bar rows ---------- */
+  .rb-list { display: flex; flex-direction: column; gap: 9px; }
+  .rb-row {
+    display: grid;
+    grid-template-columns: 168px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+  }
+  .rb-label {
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rb-row.top .rb-label { color: var(--ink); font-weight: 600; }
+  .rb-track {
+    position: relative;
+    height: 18px;
+    background: var(--surface-2);
+    border-radius: 3px;
+  }
+  .rb-fill {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    border-radius: 0 4px 4px 0;
+    transition: filter 0.15s ease;
+  }
+  .rb-row:hover .rb-fill { filter: brightness(1.08); }
+  .rb-value {
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    min-width: 74px;
+    text-align: right;
+  }
+  .rb-row.top .rb-value { color: var(--ink); font-weight: 600; }
+
+  /* ---------- details / table shell ---------- */
+  details.more { margin-top: 16px; }
+  details.more > summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::before {
+    content: "▸";
+    font-size: 10px;
+    transition: transform 0.15s ease;
+  }
+  details.more[open] > summary::before { transform: rotate(90deg); }
+  .table-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 12px;
+    margin: 14px 0 10px;
+  }
+  .search-input {
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    width: 220px;
+    max-width: 100%;
+    flex: 1 1 180px;
+  }
+  .search-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .table-count { font-size: 12px; color: var(--ink-muted); }
+
+  .table-scroll { overflow-x: auto; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 480px;
+  }
+  table.data-table th, table.data-table td {
+    padding: 8px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-2);
+    white-space: nowrap;
+  }
+  table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+  table.data-table td { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  table.data-table td:first-child { color: var(--ink); font-variant-numeric: normal; }
+  table.data-table th {
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    user-select: none;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+  }
+  table.data-table th:hover { color: var(--ink); }
+  table.data-table th .arrow { opacity: 0.5; font-size: 10px; margin-left: 3px; }
+  table.data-table tbody tr:hover { background: var(--surface-2); }
+  table.data-table td.rank { color: var(--ink-muted); }
+
+  /* ---------- line chart ---------- */
+  .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .axis-label { fill: var(--ink-muted); font-size: 10.5px; font-family: var(--font-body); }
+  .grid-line { stroke: var(--grid); stroke-width: 1; }
+  .baseline-line { stroke: var(--baseline); stroke-width: 1; }
+
+  /* ---------- columns (small) ---------- */
+  .col-chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+  .col-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .col-bar {
+    width: 100%;
+    max-width: 26px;
+    border-radius: 4px 4px 0 0;
+    background: var(--ink-muted);
+    opacity: 0.55;
+    transition: opacity 0.15s ease;
+  }
+  .col-bar.peak { opacity: 1; background: var(--blue); }
+  .col-bar-wrap:hover .col-bar { opacity: 0.85; }
+  .col-label { font-size: 10px; color: var(--ink-muted); margin-top: 6px; }
+
+  /* ---------- ordinal histogram ---------- */
+  .hist-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; }
+  .hist-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .hist-value { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .hist-bar { width: 100%; max-width: 46px; border-radius: 4px 4px 0 0; }
+  .hist-label { font-size: 10.5px; color: var(--ink-muted); margin-top: 8px; text-align: center; }
+
+  /* ---------- map ---------- */
+  .map-shell {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .map-shell { grid-template-columns: 1fr; } }
+  .map-main { position: relative; }
+  #map-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .map-district {
+    stroke: var(--surface);
+    stroke-width: 1;
+    cursor: default;
+    transition: filter 0.12s ease, stroke-width 0.12s ease;
+  }
+  .map-district:hover { filter: brightness(1.1); }
+  .map-district.top5 { stroke: var(--ink); stroke-width: 1.6; }
+  .map-district.out-of-scope { fill: var(--surface-2); stroke: var(--surface); }
+  .map-badge circle { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+  .map-badge text {
+    fill: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-family: var(--font-body);
+  }
+  .map-inset-box {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    width: 108px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 8px 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #map-inset { width: 100%; height: auto; display: block; }
+  .map-inset-label { display: block; margin-top: 4px; font-size: 9.5px; color: var(--ink-muted); text-align: center; }
+  .map-side { display: flex; flex-direction: column; gap: 16px; }
+  .map-side-title { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+  .map-top5-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-2);
+    font-size: 12.5px;
+  }
+  .map-top5-rank {
+    flex: 0 0 auto;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-top5-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+  .map-top5-value { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 600; font-size: 11.5px; }
+  .map-legend { margin-top: 4px; }
+  .map-legend-label { font-size: 11px; color: var(--ink-muted); display: block; margin-bottom: 6px; }
+  .map-legend-ramp { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--seq-150), var(--seq-650)); }
+  .map-legend-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .map-caveat { margin-top: 16px; }
+  .map-tt-list { margin: 4px 0 0; padding: 0; list-style: none; }
+  .map-tt-list li { font-size: 11px; color: var(--ink-muted); }
+
+  /* ---------- heatmap ---------- */
+  .heatmap-wrap { overflow-x: auto; }
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: 40px repeat(24, minmax(30px, 1fr));
+    gap: 2px;
+    min-width: 860px;
+  }
+  .hm-corner { }
+  .hm-hour-label { font-size: 10px; color: var(--ink-muted); text-align: center; align-self: end; padding-bottom: 3px; font-variant-numeric: tabular-nums; }
+  .hm-day-label { font-size: 11px; color: var(--ink-muted); display: flex; align-items: center; }
+  .hm-cell {
+    height: 26px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1a1200;
+    cursor: default;
+    transition: filter 0.1s ease, transform 0.1s ease;
+  }
+  .hm-cell:hover { filter: brightness(0.94); transform: scale(1.06); }
+  .heatmap-legend { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 11px; color: var(--ink-muted); }
+  .heatmap-legend .ramp { display: inline-block; width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #fff3bd, #b9791e); }
+
+  /* ---------- tooltip ---------- */
+  #tt {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--page);
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 7px 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+    transition: opacity 0.08s ease;
+    max-width: 240px;
+    white-space: nowrap;
+  }
+  #tt.show { opacity: 1; }
+  #tt b { font-weight: 600; }
+  #tt .tt-sub { color: var(--ink-muted); }
+
+  /* ---------- leaderboard ---------- */
+  .leader-row {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-2);
+    font-size: 13.5px;
+  }
+  .leader-row:last-child { border-bottom: none; }
+  .leader-rank { color: var(--ink-muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .leader-name { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leader-value { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .leader-items { font-size: 11.5px; color: var(--ink-muted); font-weight: 400; margin-left: 6px; }
+
+  /* ---------- footer ---------- */
+  footer.methodology {
+    margin-top: 44px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  footer.methodology h3 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    margin: 0 0 12px;
+    color: var(--ink-2);
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px 24px;
+    margin: 0;
+  }
+  .method-grid dt {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .method-grid dd {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .footer-gen { margin-top: 20px; font-size: 11.5px; color: var(--ink-muted); }
+
+  /* ---------- brand wave ---------- */
+  .brand-wave {
+    margin-top: 28px;
+    line-height: 0;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .brand-wave svg { width: 100%; height: 96px; display: block; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px) {
+    .wrap { padding: 18px 14px 48px; }
+    .hero { flex-direction: column; align-items: flex-start; padding: 20px 18px 22px; }
+    .hero-credit {
+      position: static;
+      order: 3;
+      margin-top: 4px;
+      padding: 8px 16px;
+      font-size: 13px;
+      max-width: 100%;
+      white-space: normal;
+    }
+    .hero-meta { text-align: left; order: 4; }
+    .brand-name { font-size: 24px; }
+    section.block { margin-bottom: 30px; }
+    .rb-row { grid-template-columns: 96px 1fr auto; gap: 8px; }
+    .rb-label { font-size: 12px; }
+    .rb-value { min-width: 56px; font-size: 11.5px; }
+    .search-input { width: 100%; }
+  }
+  @media (max-width: 400px) {
+    .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 12px 12px 10px; }
+    .kpi-value { font-size: 20px; }
+    .rb-row { grid-template-columns: 78px 1fr auto; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-brand">
+      <div class="brand-logo">
+        <svg class="brand-cart" viewBox="0 0 26 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="2.4" r="2" fill="var(--orange)"></circle>
+          <circle cx="13.6" cy="1.6" r="2.4" fill="var(--seq-500)"></circle>
+          <path d="M16.4 0.4 L18.6 4.2 L14.2 4.2 Z" fill="var(--seq-450)"></path>
+          <path d="M1 2h3l2.68 12.39a2 2 0 0 0 2 1.61h9.2a2 2 0 0 0 2-1.61L23 6.5H6.3" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="10" cy="21" r="1.4" fill="var(--ink)"></circle>
+          <circle cx="19" cy="21" r="1.4" fill="var(--ink)"></circle>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-name">MERCADÃO</span>
+          <span class="brand-tagline">Mais perto de você, sempre.</span>
+        </div>
+      </div>
+      <p class="hero-sub">Comportamento de compra no varejo em 39 bairros da Zona Leste de São Paulo — faturamento, sazonalidade, categorias e clientes.</p>
+    </div>
+    <div class="hero-credit"><span>Desenvolvido por</span><b>Bruno Xavier</b></div>
+    <div class="hero-meta">
+      <div><b>49.688</b> itens comprados · <b>3.086</b> clientes · <b>12</b> meses</div>
+      <div>Painel gerado a partir da planilha enviada em 22/08/2026</div>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpi-row"></div>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="block-title">Evolução ao longo do ano</h2>
+      <p class="block-note">Faturamento e volume de itens por mês (mês fictício, atribuído por compra)</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="block-note" style="margin-bottom:10px;">Faturamento mensal (R$)</p>
+        <div id="line-chart"></div>
+      </div>
+      <div class="panel">
+        <p class="block-note" style="margin-bottom:10px;">Itens comprados por mês</p>
+        <div class="col-chart" id="col-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="block-title">Faturamento por bairro</h2>
+      <p class="block-note">Top 12 de 39 bairros — ranqueados por faturamento total</p>
+    </div>
+    <div class="panel">
+      <div class="rb-list" id="bairros-chart"></div>
+      <details class="more">
+        <summary>Ver todos os 39 bairros</summary>
+        <div class="table-tools">
+          <input class="search-input" id="bairros-search" placeholder="Buscar bairro…" />
+          <span class="table-count" id="bairros-count"></span>
+        </div>
+        <div class="table-scroll"><table class="data-table" id="bairros-table"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="block-title">Onde estão os bairros que mais compram</h2>
+      <p class="block-note">Distritos oficiais da Zona Leste, coloridos por faturamento — os 5 destacados concentram mais compras</p>
+    </div>
+    <div class="panel">
+      <div class="map-shell">
+        <div class="map-main">
+          <svg id="map-svg" class="chart-svg" viewBox="0 0 780 640" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="map-inset-box">
+            <svg id="map-inset" viewBox="0 0 220 220"></svg>
+            <span class="map-inset-label">Zona Leste na cidade</span>
+          </div>
+        </div>
+        <div class="map-side">
+          <p class="map-side-title">Top 5 distritos</p>
+          <div id="map-top5"></div>
+          <div class="map-legend">
+            <span class="map-legend-label">Faturamento</span>
+            <span class="map-legend-ramp"></span>
+            <div class="map-legend-scale"><span id="map-legend-min"></span><span id="map-legend-max"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="block-note map-caveat">Os 39 bairros da base foram agrupados nos distritos administrativos oficiais de São Paulo aos quais pertencem. 8 bairros informais sem distrito próprio (ex.: Vila Esperança, Vila Ema, Anália Franco) foram aproximados ao distrito oficial vizinho mais próximo — passe o mouse sobre o mapa para ver a composição de cada distrito.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="block-title">Quando os clientes compram</h2>
+      <p class="block-note">Itens comprados por dia da semana × hora do dia</p>
+    </div>
+    <div class="panel">
+      <div class="heatmap-wrap">
+        <div class="heatmap-grid" id="heatmap"></div>
+      </div>
+      <div class="heatmap-legend">
+        <span>menos compras</span>
+        <span class="ramp"></span>
+        <span>mais compras</span>
+        <span style="margin-left:auto;">Dia da semana: código original da base (0–6); a correspondência exata com os dias não é informada na fonte.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="grid-2 even">
+      <div>
+        <div class="block-head">
+          <h2 class="block-title">Produtos mais recorrentes</h2>
+          <p class="block-note">Top 15 por nº de vezes comprado</p>
+        </div>
+        <div class="panel">
+          <div class="rb-list" id="produtos-chart"></div>
+        </div>
+      </div>
+      <div>
+        <div class="block-head">
+          <h2 class="block-title">Faturamento por categoria</h2>
+          <p class="block-note">Top 8 departamentos + Outros</p>
+        </div>
+        <div class="panel">
+          <div class="rb-list" id="dept-chart"></div>
+          <details class="more">
+            <summary>Ver as 21 categorias</summary>
+            <div class="table-tools">
+              <input class="search-input" id="dept-search" placeholder="Buscar categoria…" />
+              <span class="table-count" id="dept-count"></span>
+            </div>
+            <div class="table-scroll"><table class="data-table" id="dept-table"></table></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2 class="block-title">Quem mais compra</h2>
+      <p class="block-note">Ranking de clientes e distribuição do gasto acumulado no ano</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="block-note" style="margin-bottom:6px;">Top 15 clientes por gasto total</p>
+        <div id="clientes-leader"></div>
+      </div>
+      <div class="panel">
+        <p class="block-note" style="margin-bottom:14px;">Clientes por faixa de gasto (R$)</p>
+        <div class="hist-chart" id="hist-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="methodology">
+    <h3>Nota metodológica</h3>
+    <dl class="method-grid">
+      <div><dt>Fonte de referência</dt><dd>Carrefour Mercado e ofertas de supermercados brasileiros.</dd></div>
+      <div><dt>Critério de preços</dt><dd>Valores fictícios/estimados por tipo de produto, calibrados por faixas de preço observadas no varejo brasileiro.</dd></div>
+      <div><dt>Nomes de clientes</dt><dd>Fictícios; a identidade do cliente original (ID) foi preservada para fins de agregação.</dd></div>
+      <div><dt>Bairros</dt><dd>Somente bairros e localidades da Zona Leste de São Paulo.</dd></div>
+      <div><dt>Mês da compra</dt><dd>Atribuído de forma fictícia a cada compra — não reflete sazonalidade real.</dd></div>
+    </dl>
+    <p class="footer-gen">Painel construído a partir de "Base_dados_completa_enriquecida_SP_Zona_Leste.xlsx" · dados fictícios para fins analíticos.</p>
+  </footer>
+
+  <div class="brand-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
+      <path d="M0,90 C220,30 460,140 720,85 C980,30 1220,120 1440,70 L1440,170 L0,170 Z" fill="var(--seq-200)"></path>
+      <path d="M0,90 C220,30 460,140 720,85 C980,30 1220,120 1440,70" fill="none" stroke="var(--orange)" stroke-width="3"></path>
+      <path d="M0,125 C220,160 460,95 720,125 C980,155 1220,100 1440,125 L1440,170 L0,170 Z" fill="var(--seq-700)"></path>
+    </svg>
+  </div>
+
+</div>
+
+<div id="tt"></div>
+
+<script>
+const DATA = {"kpis": {"total_faturamento": 14849808.05, "total_itens": 49688, "total_clientes": 3086, "total_bairros": 39, "ticket_medio_item": 298.86, "gasto_medio_cliente": 4811.99, "total_produtos": 47818}, "faturamento_mensal": [{"mes": "Janeiro", "valor": 1210163.19}, {"mes": "Fevereiro", "valor": 1261989.34}, {"mes": "Março", "valor": 1241343.46}, {"mes": "Abril", "valor": 1256105.27}, {"mes": "Maio", "valor": 1286452.12}, {"mes": "Junho", "valor": 1197104.49}, {"mes": "Julho", "valor": 1244581.92}, {"mes": "Agosto", "valor": 1224736.01}, {"mes": "Setembro", "valor": 1210934.34}, {"mes": "Outubro", "valor": 1248241.5}, {"mes": "Novembro", "valor": 1238495.46}, {"mes": "Dezembro", "valor": 1229660.95}], "itens_mensal": [{"mes": "Janeiro", "qtd": 4074}, {"mes": "Fevereiro", "qtd": 4106}, {"mes": "Março", "qtd": 4108}, {"mes": "Abril", "qtd": 4228}, {"mes": "Maio", "qtd": 4229}, {"mes": "Junho", "qtd": 4055}, {"mes": "Julho", "qtd": 4165}, {"mes": "Agosto", "qtd": 4151}, {"mes": "Setembro", "qtd": 4103}, {"mes": "Outubro", "qtd": 4126}, {"mes": "Novembro", "qtd": 4182}, {"mes": "Dezembro", "qtd": 4161}], "bairros": [{"bairro": "Jardim Popular", "faturamento": 417509.12, "ticket_medio": 316.29, "itens": 1320, "clientes": 910}, {"bairro": "Ponte Rasa", "faturamento": 415301.77, "ticket_medio": 309.46, "itens": 1342, "clientes": 947}, {"bairro": "Vila Esperança", "faturamento": 409420.37, "ticket_medio": 320.11, "itens": 1279, "clientes": 902}, {"bairro": "Aricanduva", "faturamento": 406603.5, "ticket_medio": 314.71, "itens": 1292, "clientes": 942}, {"bairro": "Jardim Santa Adélia", "faturamento": 404616.03, "ticket_medio": 312.93, "itens": 1293, "clientes": 921}, {"bairro": "Vila Ema", "faturamento": 404479.0, "ticket_medio": 306.66, "itens": 1319, "clientes": 932}, {"bairro": "Parque do Carmo", "faturamento": 401592.77, "ticket_medio": 321.02, "itens": 1251, "clientes": 889}, {"bairro": "Vila Prudente", "faturamento": 399913.69, "ticket_medio": 310.49, "itens": 1288, "clientes": 899}, {"bairro": "São Miguel Paulista", "faturamento": 395785.08, "ticket_medio": 303.05, "itens": 1306, "clientes": 911}, {"bairro": "Vila Curuçá", "faturamento": 394826.69, "ticket_medio": 295.31, "itens": 1337, "clientes": 950}, {"bairro": "Jardim Helena", "faturamento": 392444.92, "ticket_medio": 312.46, "itens": 1256, "clientes": 924}, {"bairro": "Tatuapé", "faturamento": 390213.02, "ticket_medio": 305.33, "itens": 1278, "clientes": 917}, {"bairro": "Vila Formosa", "faturamento": 388728.49, "ticket_medio": 296.06, "itens": 1313, "clientes": 935}, {"bairro": "Vila Matilde", "faturamento": 388277.64, "ticket_medio": 306.45, "itens": 1267, "clientes": 914}, {"bairro": "Artur Alvim", "faturamento": 388052.69, "ticket_medio": 309.21, "itens": 1255, "clientes": 926}, {"bairro": "Lajeado", "faturamento": 386105.11, "ticket_medio": 302.59, "itens": 1276, "clientes": 930}, {"bairro": "Iguatemi", "faturamento": 383404.46, "ticket_medio": 298.37, "itens": 1285, "clientes": 932}, {"bairro": "José Bonifácio", "faturamento": 378675.7, "ticket_medio": 290.17, "itens": 1305, "clientes": 949}, {"bairro": "Penha", "faturamento": 377338.01, "ticket_medio": 296.88, "itens": 1271, "clientes": 910}, {"bairro": "São Mateus", "faturamento": 376109.21, "ticket_medio": 287.99, "itens": 1306, "clientes": 944}, {"bairro": "Água Rasa", "faturamento": 374989.68, "ticket_medio": 304.37, "itens": 1232, "clientes": 908}, {"bairro": "Vila Jacuí", "faturamento": 374732.63, "ticket_medio": 295.07, "itens": 1270, "clientes": 911}, {"bairro": "Mooca", "faturamento": 374151.4, "ticket_medio": 302.22, "itens": 1238, "clientes": 916}, {"bairro": "Guaianases", "faturamento": 373498.44, "ticket_medio": 294.56, "itens": 1268, "clientes": 921}, {"bairro": "Vila Carrão", "faturamento": 373273.75, "ticket_medio": 290.26, "itens": 1286, "clientes": 906}, {"bairro": "Ermelino Matarazzo", "faturamento": 373015.65, "ticket_medio": 300.82, "itens": 1240, "clientes": 899}, {"bairro": "São Lucas", "faturamento": 371473.41, "ticket_medio": 288.41, "itens": 1288, "clientes": 923}, {"bairro": "Vila Ré", "faturamento": 370013.95, "ticket_medio": 293.66, "itens": 1260, "clientes": 921}, {"bairro": "Cidade Líder", "faturamento": 369827.44, "ticket_medio": 298.25, "itens": 1240, "clientes": 916}, {"bairro": "Anália Franco", "faturamento": 368777.54, "ticket_medio": 289.92, "itens": 1272, "clientes": 912}, {"bairro": "Itaim Paulista", "faturamento": 368104.85, "ticket_medio": 293.08, "itens": 1256, "clientes": 907}, {"bairro": "Carrão", "faturamento": 367305.11, "ticket_medio": 292.21, "itens": 1257, "clientes": 911}, {"bairro": "Sapopemba", "faturamento": 361800.83, "ticket_medio": 289.44, "itens": 1250, "clientes": 903}, {"bairro": "Vila Sílvia", "faturamento": 360861.65, "ticket_medio": 292.43, "itens": 1234, "clientes": 900}, {"bairro": "Jardim Nordeste", "faturamento": 358654.29, "ticket_medio": 277.38, "itens": 1293, "clientes": 951}, {"bairro": "Itaquera", "faturamento": 357298.36, "ticket_medio": 286.76, "itens": 1246, "clientes": 908}, {"bairro": "Cangaíba", "faturamento": 357108.65, "ticket_medio": 285.69, "itens": 1250, "clientes": 903}, {"bairro": "Belém", "faturamento": 353077.37, "ticket_medio": 277.36, "itens": 1273, "clientes": 920}, {"bairro": "São Rafael", "faturamento": 342445.78, "ticket_medio": 286.33, "itens": 1196, "clientes": 882}], "heatmap": [{"dia": 0, "hora": 0, "qtd": 49}, {"dia": 0, "hora": 1, "qtd": 30}, {"dia": 0, "hora": 2, "qtd": 26}, {"dia": 0, "hora": 3, "qtd": 14}, {"dia": 0, "hora": 4, "qtd": 10}, {"dia": 0, "hora": 5, "qtd": 11}, {"dia": 0, "hora": 6, "qtd": 49}, {"dia": 0, "hora": 7, "qtd": 168}, {"dia": 0, "hora": 8, "qtd": 381}, {"dia": 0, "hora": 9, "qtd": 567}, {"dia": 0, "hora": 10, "qtd": 680}, {"dia": 0, "hora": 11, "qtd": 727}, {"dia": 0, "hora": 12, "qtd": 773}, {"dia": 0, "hora": 13, "qtd": 783}, {"dia": 0, "hora": 14, "qtd": 790}, {"dia": 0, "hora": 15, "qtd": 861}, {"dia": 0, "hora": 16, "qtd": 723}, {"dia": 0, "hora": 17, "qtd": 621}, {"dia": 0, "hora": 18, "qtd": 452}, {"dia": 0, "hora": 19, "qtd": 341}, {"dia": 0, "hora": 20, "qtd": 279}, {"dia": 0, "hora": 21, "qtd": 219}, {"dia": 0, "hora": 22, "qtd": 175}, {"dia": 0, "hora": 23, "qtd": 90}, {"dia": 1, "hora": 0, "qtd": 40}, {"dia": 1, "hora": 1, "qtd": 24}, {"dia": 1, "hora": 2, "qtd": 6}, {"dia": 1, "hora": 3, "qtd": 14}, {"dia": 1, "hora": 4, "qtd": 17}, {"dia": 1, "hora": 5, "qtd": 19}, {"dia": 1, "hora": 6, "qtd": 70}, {"dia": 1, "hora": 7, "qtd": 246}, {"dia": 1, "hora": 8, "qtd": 478}, {"dia": 1, "hora": 9, "qtd": 750}, {"dia": 1, "hora": 10, "qtd": 796}, {"dia": 1, "hora": 11, "qtd": 773}, {"dia": 1, "hora": 12, "qtd": 678}, {"dia": 1, "hora": 13, "qtd": 731}, {"dia": 1, "hora": 14, "qtd": 683}, {"dia": 1, "hora": 15, "qtd": 644}, {"dia": 1, "hora": 16, "qtd": 644}, {"dia": 1, "hora": 17, "qtd": 524}, {"dia": 1, "hora": 18, "qtd": 414}, {"dia": 1, "hora": 19, "qtd": 320}, {"dia": 1, "hora": 20, "qtd": 221}, {"dia": 1, "hora": 21, "qtd": 155}, {"dia": 1, "hora": 22, "qtd": 127}, {"dia": 1, "hora": 23, "qtd": 70}, {"dia": 2, "hora": 0, "qtd": 37}, {"dia": 2, "hora": 1, "qtd": 19}, {"dia": 2, "hora": 2, "qtd": 7}, {"dia": 2, "hora": 3, "qtd": 8}, {"dia": 2, "hora": 4, "qtd": 12}, {"dia": 2, "hora": 5, "qtd": 22}, {"dia": 2, "hora": 6, "qtd": 79}, {"dia": 2, "hora": 7, "qtd": 190}, {"dia": 2, "hora": 8, "qtd": 391}, {"dia": 2, "hora": 9, "qtd": 520}, {"dia": 2, "hora": 10, "qtd": 584}, {"dia": 2, "hora": 11, "qtd": 576}, {"dia": 2, "hora": 12, "qtd": 513}, {"dia": 2, "hora": 13, "qtd": 573}, {"dia": 2, "hora": 14, "qtd": 510}, {"dia": 2, "hora": 15, "qtd": 493}, {"dia": 2, "hora": 16, "qtd": 517}, {"dia": 2, "hora": 17, "qtd": 475}, {"dia": 2, "hora": 18, "qtd": 400}, {"dia": 2, "hora": 19, "qtd": 287}, {"dia": 2, "hora": 20, "qtd": 214}, {"dia": 2, "hora": 21, "qtd": 146}, {"dia": 2, "hora": 22, "qtd": 100}, {"dia": 2, "hora": 23, "qtd": 71}, {"dia": 3, "hora": 0, "qtd": 31}, {"dia": 3, "hora": 1, "qtd": 13}, {"dia": 3, "hora": 2, "qtd": 14}, {"dia": 3, "hora": 3, "qtd": 9}, {"dia": 3, "hora": 4, "qtd": 15}, {"dia": 3, "hora": 5, "qtd": 23}, {"dia": 3, "hora": 6, "qtd": 79}, {"dia": 3, "hora": 7, "qtd": 189}, {"dia": 3, "hora": 8, "qtd": 345}, {"dia": 3, "hora": 9, "qtd": 477}, {"dia": 3, "hora": 10, "qtd": 552}, {"dia": 3, "hora": 11, "qtd": 562}, {"dia": 3, "hora": 12, "qtd": 517}, {"dia": 3, "hora": 13, "qtd": 498}, {"dia": 3, "hora": 14, "qtd": 488}, {"dia": 3, "hora": 15, "qtd": 512}, {"dia": 3, "hora": 16, "qtd": 501}, {"dia": 3, "hora": 17, "qtd": 431}, {"dia": 3, "hora": 18, "qtd": 385}, {"dia": 3, "hora": 19, "qtd": 269}, {"dia": 3, "hora": 20, "qtd": 194}, {"dia": 3, "hora": 21, "qtd": 171}, {"dia": 3, "hora": 22, "qtd": 102}, {"dia": 3, "hora": 23, "qtd": 81}, {"dia": 4, "hora": 0, "qtd": 38}, {"dia": 4, "hora": 1, "qtd": 18}, {"dia": 4, "hora": 2, "qtd": 11}, {"dia": 4, "hora": 3, "qtd": 11}, {"dia": 4, "hora": 4, "qtd": 14}, {"dia": 4, "hora": 5, "qtd": 17}, {"dia": 4, "hora": 6, "qtd": 80}, {"dia": 4, "hora": 7, "qtd": 187}, {"dia": 4, "hora": 8, "qtd": 302}, {"dia": 4, "hora": 9, "qtd": 455}, {"dia": 4, "hora": 10, "qtd": 501}, {"dia": 4, "hora": 11, "qtd": 512}, {"dia": 4, "hora": 12, "qtd": 467}, {"dia": 4, "hora": 13, "qtd": 479}, {"dia": 4, "hora": 14, "qtd": 482}, {"dia": 4, "hora": 15, "qtd": 467}, {"dia": 4, "hora": 16, "qtd": 471}, {"dia": 4, "hora": 17, "qtd": 412}, {"dia": 4, "hora": 18, "qtd": 356}, {"dia": 4, "hora": 19, "qtd": 263}, {"dia": 4, "hora": 20, "qtd": 212}, {"dia": 4, "hora": 21, "qtd": 138}, {"dia": 4, "hora": 22, "qtd": 117}, {"dia": 4, "hora": 23, "qtd": 55}, {"dia": 5, "hora": 0, "qtd": 36}, {"dia": 5, "hora": 1, "qtd": 24}, {"dia": 5, "hora": 2, "qtd": 12}, {"dia": 5, "hora": 3, "qtd": 4}, {"dia": 5, "hora": 4, "qtd": 11}, {"dia": 5, "hora": 5, "qtd": 24}, {"dia": 5, "hora": 6, "qtd": 82}, {"dia": 5, "hora": 7, "qtd": 190}, {"dia": 5, "hora": 8, "qtd": 343}, {"dia": 5, "hora": 9, "qtd": 494}, {"dia": 5, "hora": 10, "qtd": 542}, {"dia": 5, "hora": 11, "qtd": 556}, {"dia": 5, "hora": 12, "qtd": 557}, {"dia": 5, "hora": 13, "qtd": 575}, {"dia": 5, "hora": 14, "qtd": 573}, {"dia": 5, "hora": 15, "qtd": 549}, {"dia": 5, "hora": 16, "qtd": 502}, {"dia": 5, "hora": 17, "qtd": 444}, {"dia": 5, "hora": 18, "qtd": 384}, {"dia": 5, "hora": 19, "qtd": 298}, {"dia": 5, "hora": 20, "qtd": 194}, {"dia": 5, "hora": 21, "qtd": 125}, {"dia": 5, "hora": 22, "qtd": 87}, {"dia": 5, "hora": 23, "qtd": 68}, {"dia": 6, "hora": 0, "qtd": 42}, {"dia": 6, "hora": 1, "qtd": 16}, {"dia": 6, "hora": 2, "qtd": 23}, {"dia": 6, "hora": 3, "qtd": 15}, {"dia": 6, "hora": 4, "qtd": 14}, {"dia": 6, "hora": 5, "qtd": 16}, {"dia": 6, "hora": 6, "qtd": 46}, {"dia": 6, "hora": 7, "qtd": 144}, {"dia": 6, "hora": 8, "qtd": 310}, {"dia": 6, "hora": 9, "qtd": 483}, {"dia": 6, "hora": 10, "qtd": 520}, {"dia": 6, "hora": 11, "qtd": 554}, {"dia": 6, "hora": 12, "qtd": 554}, {"dia": 6, "hora": 13, "qtd": 537}, {"dia": 6, "hora": 14, "qtd": 566}, {"dia": 6, "hora": 15, "qtd": 527}, {"dia": 6, "hora": 16, "qtd": 526}, {"dia": 6, "hora": 17, "qtd": 437}, {"dia": 6, "hora": 18, "qtd": 356}, {"dia": 6, "hora": 19, "qtd": 271}, {"dia": 6, "hora": 20, "qtd": 164}, {"dia": 6, "hora": 21, "qtd": 146}, {"dia": 6, "hora": 22, "qtd": 135}, {"dia": 6, "hora": 23, "qtd": 82}], "top_produtos": [{"produto": "Água com gás sabor limão", "faturamento": 1211.76, "qtd": 10}, {"produto": "Molho Barbecue Original", "faturamento": 1215.84, "qtd": 9}, {"produto": "Queijo parmesão ralado", "faturamento": 1279.95, "qtd": 8}, {"produto": "Batatas fritas onduladas", "faturamento": 1325.0, "qtd": 7}, {"produto": "Iogurte natural com baixo teor de gordura", "faturamento": 1610.96, "qtd": 6}, {"produto": "Pão integral", "faturamento": 1316.02, "qtd": 6}, {"produto": "Molho de tomate e manjericão para massa", "faturamento": 483.64, "qtd": 6}, {"produto": "Atum Albacora Sólido Branco em Água", "faturamento": 482.46, "qtd": 6}, {"produto": "Lenços desinfetantes com aroma de limão", "faturamento": 416.34, "qtd": 6}, {"produto": "Água com gás", "faturamento": 385.68, "qtd": 6}, {"produto": "Gotas de chocolate meio amargo", "faturamento": 3822.42, "qtd": 5}, {"produto": "Suco de maçã 100% puro", "faturamento": 2247.57, "qtd": 5}, {"produto": "Queijo feta esfarelado", "faturamento": 1795.2, "qtd": 5}, {"produto": "Corações de alcachofra marinados e cortados em quartos", "faturamento": 1655.64, "qtd": 5}, {"produto": "Água com gás sabor toranja", "faturamento": 1624.95, "qtd": 5}], "departamentos": [{"departamento": "Cuidados pessoais", "faturamento": 1987500.65, "qtd": 6561}, {"departamento": "Salgadinhos", "faturamento": 1584639.07, "qtd": 6261}, {"departamento": "Despensa", "faturamento": 1424912.94, "qtd": 5370}, {"departamento": "Congelados", "faturamento": 1412551.43, "qtd": 4007}, {"departamento": "Bebidas", "faturamento": 1065511.83, "qtd": 4365}, {"departamento": "Utilidades domésticas", "faturamento": 957665.57, "qtd": 3084}, {"departamento": "Laticínios e ovos", "faturamento": 952153.22, "qtd": 3449}, {"departamento": "Enlatados", "faturamento": 631533.99, "qtd": 2092}, {"departamento": "Bebês", "faturamento": 591399.35, "qtd": 1081}, {"departamento": "Massas e grãos secos", "faturamento": 536578.89, "qtd": 1858}, {"departamento": "Pet shop", "faturamento": 496934.03, "qtd": 971}, {"departamento": "Hortifruti", "faturamento": 475649.53, "qtd": 1684}, {"departamento": "Padaria", "faturamento": 437949.69, "qtd": 1515}, {"departamento": "Carnes e frutos do mar", "faturamento": 426656.7, "qtd": 907}, {"departamento": "Frios/Deli", "faturamento": 421780.51, "qtd": 1322}, {"departamento": "Não informado", "faturamento": 380457.4, "qtd": 1268}, {"departamento": "Bebidas alcoólicas", "faturamento": 322789.92, "qtd": 1054}, {"departamento": "Internacional", "faturamento": 299933.39, "qtd": 1139}, {"departamento": "Café da manhã", "faturamento": 260646.64, "qtd": 1114}, {"departamento": "Outros", "faturamento": 172190.58, "qtd": 548}, {"departamento": "A granel", "faturamento": 10372.72, "qtd": 38}], "top_clientes": [{"cliente": "Vitor Farias Rezende", "gasto": 117054.56, "itens": 100}, {"cliente": "Paulo Rodrigues Andrade", "gasto": 103599.92, "itens": 100}, {"cliente": "Carolina Costa Pires", "gasto": 103051.85, "itens": 100}, {"cliente": "Fernanda Ramos Oliveira", "gasto": 99111.0, "itens": 100}, {"cliente": "Rodrigo Lima Xavier", "gasto": 97909.16, "itens": 98}, {"cliente": "Isabela Viana Pereira", "gasto": 95775.6, "itens": 100}, {"cliente": "Camila Nogueira Vieira", "gasto": 95744.97, "itens": 100}, {"cliente": "Daniel Lopes Vieira", "gasto": 94786.28, "itens": 98}, {"cliente": "Beatriz Moura Gonçalves", "gasto": 94420.56, "itens": 100}, {"cliente": "Bruna Moura Mendes", "gasto": 93995.79, "itens": 100}, {"cliente": "Lucas Lima Marques", "gasto": 93889.02, "itens": 100}, {"cliente": "Larissa Pinto Viana", "gasto": 92243.64, "itens": 100}, {"cliente": "Isabela Lima Pinto", "gasto": 92019.41, "itens": 100}, {"cliente": "Vitória Cardoso Ferreira", "gasto": 91506.91, "itens": 100}, {"cliente": "Bianca Marques Barros", "gasto": 91416.95, "itens": 100}], "distribuicao_gasto": [{"faixa": "0-200", "clientes": 308}, {"faixa": "200-500", "clientes": 710}, {"faixa": "500-1.000", "clientes": 496}, {"faixa": "1.000-2.000", "clientes": 495}, {"faixa": "2.000-5.000", "clientes": 481}, {"faixa": "5.000-10.000", "clientes": 254}, {"faixa": "10.000+", "clientes": 342}]};
+
+const MAP_DATA = {"inset": [{"nome": "PIRITUBA", "path": "M 75.3,35.9 L 74.5,37.0 L 74.3,37.8 L 75.5,40.0 L 75.4,40.6 L 75.7,40.9 L 75.6,41.4 L 75.9,42.0 L 75.8,42.8 L 76.7,43.6 L 76.4,45.1 L 75.6,46.4 L 76.0,48.4 L 76.8,50.0 L 77.2,53.5 L 73.7,53.3 L 72.8,53.7 L 68.3,47.7 L 67.7,46.4 L 66.4,45.6 L 65.3,45.9 L 64.5,45.9 L 62.9,45.4 L 62.4,44.9 L 62.9,44.4 L 63.2,43.4 L 63.1,40.8 L 64.1,39.7 L 65.3,39.5 L 65.5,40.6 L 68.1,38.5 L 73.2,37.0 L 72.8,36.6 L 72.9,35.8 L 74.2,34.6 L 74.7,34.7 L 75.3,35.9 Z", "zl": false}, {"nome": "SAO DOMINGOS", "path": "M 59.9,42.2 L 61.0,41.8 L 62.7,42.1 L 63.0,41.9 L 63.3,43.4 L 62.9,44.4 L 62.4,44.8 L 62.6,45.3 L 65.3,45.9 L 66.3,45.5 L 67.7,46.4 L 68.3,47.7 L 72.8,53.7 L 72.2,54.6 L 71.1,55.4 L 70.5,54.2 L 69.6,53.6 L 64.3,53.0 L 63.6,52.7 L 62.8,51.4 L 62.4,49.1 L 60.1,48.8 L 59.4,48.4 L 57.8,45.1 L 57.9,43.6 L 59.2,43.0 L 59.9,42.2 Z", "zl": false}, {"nome": "JARAGUA", "path": "M 58.0,35.5 L 58.2,34.0 L 59.2,33.3 L 59.1,32.9 L 59.6,32.2 L 59.6,30.0 L 60.5,28.5 L 64.6,28.2 L 64.8,27.9 L 64.5,27.6 L 64.8,26.3 L 66.0,25.1 L 68.3,24.7 L 69.3,25.1 L 70.3,26.1 L 70.4,25.3 L 70.8,25.8 L 71.8,25.6 L 72.0,25.7 L 71.6,25.9 L 71.7,26.4 L 72.2,27.1 L 73.5,26.7 L 74.0,25.3 L 76.2,25.1 L 76.5,23.5 L 78.5,24.0 L 78.7,25.3 L 77.8,25.7 L 77.9,30.6 L 76.6,30.2 L 76.3,30.8 L 75.4,31.3 L 75.7,32.2 L 77.0,33.2 L 76.8,34.8 L 75.4,35.8 L 74.7,34.7 L 74.2,34.6 L 72.9,35.8 L 72.8,36.6 L 73.2,37.0 L 68.1,38.5 L 65.5,40.6 L 65.3,39.5 L 64.3,39.6 L 63.1,40.8 L 63.0,41.9 L 60.9,41.8 L 59.7,42.3 L 59.2,43.0 L 58.6,43.1 L 58.1,43.6 L 57.7,42.5 L 56.5,41.8 L 56.3,40.2 L 56.5,35.7 L 58.0,35.5 Z", "zl": false}, {"nome": "BRASILANDIA", "path": "M 74.6,38.4 L 74.3,37.8 L 74.5,37.0 L 75.8,35.3 L 76.8,34.8 L 76.9,34.3 L 77.0,33.1 L 75.7,32.2 L 75.4,31.3 L 76.3,30.8 L 76.6,30.2 L 77.9,30.6 L 77.9,25.5 L 78.7,25.3 L 79.8,26.1 L 81.4,25.7 L 82.9,26.9 L 83.5,25.2 L 83.2,24.8 L 83.4,24.3 L 85.1,23.6 L 85.6,23.0 L 85.7,24.0 L 86.1,24.9 L 87.3,26.9 L 87.9,27.0 L 88.1,27.8 L 89.6,27.7 L 89.7,28.7 L 88.1,29.5 L 87.7,30.9 L 87.9,31.4 L 87.2,32.0 L 87.1,33.2 L 86.2,34.5 L 86.6,35.3 L 86.3,37.1 L 86.9,37.7 L 87.1,38.8 L 87.7,40.0 L 87.8,42.3 L 87.0,42.3 L 86.0,43.2 L 84.5,43.3 L 84.1,43.7 L 84.2,44.3 L 84.1,44.6 L 82.9,44.5 L 83.1,44.0 L 82.3,43.5 L 80.3,43.5 L 79.7,40.4 L 78.5,38.6 L 77.8,38.1 L 75.5,38.0 L 74.6,38.4 Z", "zl": false}, {"nome": "FREGUESIA DO O", "path": "M 82.0,53.6 L 79.9,53.3 L 77.2,53.5 L 76.8,50.0 L 76.0,48.4 L 75.6,46.4 L 76.4,45.1 L 76.7,43.6 L 75.8,42.8 L 75.9,42.0 L 75.6,41.4 L 75.7,40.9 L 75.4,40.6 L 75.5,40.0 L 74.6,38.4 L 75.5,38.0 L 77.8,38.1 L 78.5,38.6 L 79.7,40.4 L 80.3,43.5 L 82.3,43.5 L 83.1,44.0 L 82.9,44.5 L 84.1,44.6 L 84.2,44.3 L 84.1,43.7 L 84.5,43.3 L 86.0,43.2 L 87.0,42.3 L 87.8,42.2 L 87.1,43.0 L 86.7,44.4 L 85.1,45.2 L 83.4,47.3 L 83.2,48.0 L 83.4,49.7 L 82.3,52.1 L 82.0,53.6 Z", "zl": false}, {"nome": "CASA VERDE", "path": "M 89.4,46.1 L 90.3,44.8 L 91.1,45.4 L 92.3,44.8 L 92.9,45.6 L 93.1,46.6 L 94.3,48.4 L 94.2,48.7 L 95.2,49.4 L 95.8,51.1 L 96.5,52.3 L 95.8,52.8 L 93.9,53.2 L 94.1,53.4 L 93.8,53.5 L 94.0,53.8 L 93.6,53.9 L 93.9,55.7 L 92.7,55.9 L 92.6,56.1 L 87.5,55.4 L 87.7,53.0 L 89.6,50.1 L 88.9,49.5 L 88.6,47.9 L 89.2,47.4 L 89.4,46.1 Z", "zl": false}, {"nome": "CACHOEIRINHA", "path": "M 93.5,43.8 L 91.1,45.4 L 90.3,44.8 L 90.0,45.2 L 88.6,44.7 L 86.9,44.9 L 86.8,44.2 L 87.1,43.1 L 87.8,42.3 L 87.8,40.2 L 86.9,37.7 L 86.3,37.1 L 86.6,35.3 L 86.2,34.5 L 87.1,33.2 L 87.2,32.0 L 87.9,31.4 L 87.7,30.9 L 88.1,29.5 L 89.5,28.9 L 89.8,28.4 L 89.4,27.6 L 88.1,27.8 L 87.9,27.0 L 87.1,26.6 L 85.8,24.3 L 85.6,23.0 L 87.1,24.3 L 88.2,24.3 L 89.8,26.1 L 91.3,26.8 L 91.7,28.0 L 92.9,28.1 L 93.5,28.7 L 93.5,29.6 L 92.3,31.0 L 92.8,32.2 L 92.5,32.7 L 93.1,33.3 L 92.9,34.1 L 93.3,34.7 L 93.1,35.7 L 94.1,36.6 L 94.6,37.8 L 94.1,39.1 L 95.0,40.7 L 93.4,41.3 L 93.9,42.1 L 93.5,43.8 Z", "zl": false}, {"nome": "LIMAO", "path": "M 86.8,44.2 L 86.9,44.9 L 88.6,44.7 L 90.0,45.2 L 89.4,46.1 L 89.2,47.4 L 88.6,47.9 L 88.9,49.5 L 89.6,50.1 L 87.7,53.0 L 87.5,55.4 L 85.4,55.1 L 83.9,54.0 L 82.0,53.6 L 82.3,52.1 L 83.4,49.7 L 83.4,47.4 L 85.1,45.3 L 86.8,44.2 Z", "zl": false}, {"nome": "VILA GUILHERME", "path": "M 107.9,58.2 L 105.3,58.1 L 103.1,56.8 L 103.1,56.3 L 102.4,55.3 L 102.4,54.4 L 104.1,53.3 L 104.1,51.1 L 105.0,49.7 L 105.3,48.2 L 106.8,48.4 L 108.9,48.0 L 109.4,48.3 L 109.2,49.4 L 109.6,49.6 L 109.6,50.1 L 110.7,50.6 L 110.6,51.4 L 109.9,52.0 L 109.6,52.6 L 110.2,53.8 L 110.1,57.2 L 109.8,57.9 L 110.1,58.9 L 109.6,59.7 L 107.9,58.2 Z", "zl": false}, {"nome": "VILA MARIA", "path": "M 122.0,53.9 L 121.7,55.3 L 121.9,57.2 L 121.0,58.2 L 119.5,58.3 L 117.6,59.2 L 115.5,59.2 L 111.4,60.4 L 110.3,60.2 L 109.6,59.7 L 110.1,58.9 L 109.8,57.9 L 110.1,57.2 L 110.2,54.0 L 109.6,52.6 L 109.9,52.0 L 110.6,51.4 L 110.7,50.7 L 111.0,50.8 L 112.1,50.3 L 113.3,49.1 L 115.5,49.2 L 118.1,51.9 L 120.0,50.5 L 120.8,52.0 L 120.9,53.0 L 122.0,53.9 Z", "zl": false}, {"nome": "VILA MEDEIROS", "path": "M 120.3,46.5 L 120.6,47.3 L 120.4,49.6 L 120.0,50.5 L 118.1,51.9 L 115.4,49.2 L 113.4,49.0 L 112.1,50.3 L 111.0,50.8 L 110.7,50.7 L 109.6,50.1 L 109.6,49.6 L 109.2,49.4 L 109.4,48.3 L 108.9,48.0 L 110.2,47.2 L 111.2,45.1 L 113.7,43.5 L 114.6,42.4 L 117.1,41.7 L 119.2,45.7 L 120.3,46.5 Z", "zl": false}, {"nome": "ARTUR ALVIM", "path": "M 146.0,58.4 L 146.4,61.3 L 145.9,62.7 L 146.4,64.0 L 144.6,68.0 L 143.2,68.5 L 141.1,68.1 L 139.2,67.0 L 137.9,66.7 L 138.2,65.6 L 138.8,64.8 L 139.3,64.6 L 140.5,64.8 L 138.2,61.2 L 138.2,60.7 L 140.4,62.1 L 141.9,60.4 L 141.5,59.7 L 142.1,59.0 L 142.6,59.2 L 143.3,58.9 L 144.2,59.1 L 146.0,58.4 Z", "zl": true}, {"nome": "PENHA", "path": "M 140.4,62.1 L 136.0,59.5 L 134.3,59.8 L 132.2,60.8 L 130.1,61.1 L 128.5,61.0 L 124.1,61.9 L 123.8,61.5 L 122.6,60.9 L 121.1,58.2 L 121.9,57.2 L 121.7,55.1 L 122.3,53.5 L 122.1,53.3 L 123.1,52.2 L 123.4,53.8 L 124.4,53.7 L 124.8,55.3 L 128.2,55.5 L 131.6,55.0 L 134.8,56.9 L 136.3,57.3 L 138.5,57.2 L 139.8,57.6 L 141.1,59.1 L 141.9,60.4 L 140.4,62.1 Z", "zl": true}, {"nome": "CANGAIBA", "path": "M 124.8,55.3 L 124.4,53.7 L 123.4,53.8 L 123.1,52.2 L 123.8,52.9 L 124.6,52.7 L 124.4,52.2 L 124.9,51.4 L 124.4,50.8 L 124.4,50.3 L 126.1,48.9 L 126.3,48.4 L 127.5,47.7 L 127.3,47.1 L 127.5,46.5 L 128.4,47.0 L 128.8,46.7 L 128.9,45.4 L 129.1,45.4 L 129.4,46.0 L 130.9,44.6 L 133.1,43.4 L 134.0,42.1 L 135.1,41.8 L 135.4,41.5 L 136.1,41.6 L 136.1,42.1 L 135.3,42.6 L 135.8,42.7 L 136.4,43.6 L 138.5,43.2 L 138.3,43.7 L 139.7,45.5 L 139.1,45.9 L 137.5,46.0 L 136.9,46.9 L 139.0,47.9 L 139.2,49.4 L 140.3,50.6 L 140.2,52.9 L 138.5,53.1 L 138.1,53.5 L 137.4,53.4 L 135.6,53.8 L 132.3,55.3 L 131.5,55.0 L 128.2,55.5 L 124.8,55.3 Z", "zl": true}, {"nome": "VILA MATILDE", "path": "M 124.1,62.1 L 128.5,61.0 L 130.1,61.1 L 132.2,60.8 L 134.3,59.8 L 136.1,59.5 L 138.2,60.7 L 138.2,61.2 L 140.5,64.8 L 138.9,64.7 L 138.2,65.6 L 137.9,66.7 L 136.8,66.5 L 135.2,67.0 L 134.3,68.2 L 133.4,68.5 L 132.9,67.7 L 131.4,66.9 L 129.7,65.1 L 127.8,64.0 L 126.8,63.9 L 125.0,63.1 L 124.1,62.1 Z", "zl": true}, {"nome": "PONTE RASA", "path": "M 132.2,55.3 L 135.6,53.8 L 137.4,53.4 L 138.1,53.5 L 138.5,53.1 L 140.3,52.7 L 141.3,53.1 L 145.0,52.9 L 146.0,58.4 L 144.2,59.1 L 143.3,58.9 L 142.6,59.2 L 142.1,59.0 L 141.5,59.7 L 139.8,57.6 L 138.5,57.2 L 136.3,57.3 L 134.8,56.9 L 132.2,55.3 Z", "zl": true}, {"nome": "ERMELINO MATARAZZO", "path": "M 145.0,52.9 L 141.3,53.1 L 140.2,52.9 L 140.3,50.6 L 139.2,49.4 L 139.0,47.9 L 136.9,46.9 L 137.5,46.0 L 139.1,45.9 L 139.7,45.5 L 138.3,43.7 L 138.5,43.2 L 140.3,42.8 L 141.9,43.4 L 144.5,43.2 L 147.6,44.5 L 147.4,45.2 L 147.1,45.1 L 148.1,46.9 L 147.5,47.2 L 147.4,48.7 L 148.0,49.3 L 148.2,50.3 L 146.3,52.2 L 145.0,52.9 Z", "zl": true}, {"nome": "VILA CURUCA", "path": "M 157.6,47.9 L 166.7,48.8 L 166.2,50.4 L 166.3,51.4 L 167.2,54.0 L 167.9,54.5 L 167.6,55.8 L 168.5,56.9 L 169.2,58.9 L 169.1,59.3 L 168.9,59.1 L 166.4,60.1 L 164.5,58.7 L 162.8,58.3 L 162.5,57.3 L 161.8,57.6 L 160.5,57.0 L 159.6,57.1 L 159.2,58.5 L 159.2,56.7 L 159.4,56.1 L 158.7,53.7 L 159.9,51.1 L 159.9,50.0 L 159.4,48.6 L 157.6,47.9 Z", "zl": true}, {"nome": "ITAIM PAULISTA", "path": "M 174.8,44.7 L 177.3,49.0 L 177.4,49.9 L 177.7,50.2 L 178.1,50.2 L 178.0,50.6 L 178.7,51.9 L 178.4,54.5 L 176.3,54.3 L 175.7,54.9 L 176.1,55.1 L 175.9,55.2 L 175.9,55.7 L 174.1,56.1 L 173.0,57.5 L 172.1,57.2 L 172.2,57.5 L 171.5,57.4 L 170.9,57.7 L 169.7,57.7 L 169.3,57.9 L 169.4,58.6 L 169.2,58.9 L 168.5,56.9 L 167.6,55.8 L 167.9,54.5 L 167.2,54.0 L 166.3,51.4 L 166.2,50.4 L 166.7,48.8 L 169.5,48.5 L 171.4,46.4 L 174.8,44.7 Z", "zl": true}, {"nome": "GUAIANASES", "path": "M 162.4,71.6 L 161.2,71.5 L 160.2,70.5 L 161.0,68.1 L 160.4,66.0 L 161.4,63.5 L 168.0,65.8 L 170.3,67.7 L 170.5,69.3 L 171.0,70.1 L 173.2,71.2 L 174.4,71.0 L 174.2,71.8 L 173.5,72.4 L 173.6,72.9 L 173.1,73.1 L 173.2,73.6 L 172.0,74.0 L 171.1,73.7 L 170.4,74.1 L 168.2,72.8 L 166.9,71.5 L 165.6,71.0 L 165.0,70.9 L 164.0,71.4 L 162.8,71.0 L 162.4,71.6 Z", "zl": true}, {"nome": "LAJEADO", "path": "M 169.7,67.2 L 167.9,65.7 L 161.3,63.5 L 159.6,61.7 L 158.7,59.2 L 158.9,58.5 L 159.3,58.5 L 159.6,57.1 L 160.5,57.0 L 161.8,57.6 L 162.5,57.3 L 162.8,58.3 L 164.5,58.7 L 166.4,60.1 L 168.9,59.1 L 169.1,59.3 L 169.4,58.6 L 169.3,57.9 L 169.7,57.7 L 170.9,57.7 L 171.5,57.4 L 172.2,57.5 L 172.4,58.1 L 173.0,58.3 L 170.8,60.5 L 169.9,60.3 L 169.6,60.7 L 170.1,61.7 L 170.3,63.2 L 171.7,64.8 L 171.9,65.9 L 170.7,66.7 L 169.8,66.6 L 169.7,67.2 Z", "zl": true}, {"nome": "BARRA FUNDA", "path": "M 89.8,62.7 L 89.8,62.0 L 87.0,61.2 L 85.0,59.9 L 84.0,58.8 L 82.5,57.7 L 80.8,54.1 L 80.8,53.4 L 83.7,54.0 L 85.6,55.2 L 92.6,56.1 L 92.6,56.5 L 92.0,56.7 L 91.0,58.0 L 90.5,59.7 L 90.5,61.0 L 89.8,62.7 Z", "zl": false}, {"nome": "PERDIZES", "path": "M 89.8,62.0 L 89.0,65.2 L 86.7,66.4 L 86.1,67.6 L 84.9,66.9 L 83.7,66.8 L 83.0,66.3 L 82.0,66.1 L 80.9,65.2 L 79.7,63.9 L 79.6,61.9 L 80.2,62.0 L 80.8,61.1 L 81.2,61.3 L 82.6,59.2 L 83.2,59.2 L 83.3,58.4 L 87.0,61.2 L 89.3,61.7 L 89.8,62.0 Z", "zl": false}, {"nome": "VILA LEOPOLDINA", "path": "M 73.1,62.6 L 71.2,62.9 L 68.6,65.6 L 64.6,61.7 L 63.9,58.9 L 64.4,58.6 L 65.0,57.2 L 65.6,56.6 L 69.2,56.4 L 71.0,55.5 L 71.3,56.5 L 72.3,57.6 L 72.9,59.5 L 73.1,62.6 Z", "zl": false}, {"nome": "JAGUARA", "path": "M 71.1,55.4 L 69.2,56.4 L 66.0,56.4 L 64.9,57.3 L 63.5,57.4 L 63.0,57.1 L 63.1,56.2 L 61.7,55.8 L 61.8,55.2 L 60.4,54.0 L 60.7,53.8 L 59.8,52.6 L 61.1,50.7 L 61.8,50.5 L 61.8,50.0 L 62.4,49.5 L 62.3,49.0 L 62.6,49.6 L 62.8,51.5 L 63.8,52.8 L 69.6,53.6 L 70.5,54.2 L 71.1,55.4 Z", "zl": false}, {"nome": "LAPA", "path": "M 71.0,55.5 L 73.4,53.3 L 80.8,53.4 L 81.1,55.0 L 82.5,57.7 L 83.3,58.4 L 83.2,59.2 L 82.6,59.2 L 81.2,61.3 L 80.8,61.1 L 80.2,62.0 L 79.6,61.9 L 79.7,63.9 L 77.5,63.7 L 76.4,63.2 L 76.0,62.4 L 75.4,62.2 L 73.1,62.6 L 72.9,59.5 L 72.3,57.6 L 71.3,56.5 L 71.0,55.5 Z", "zl": false}, {"nome": "JAGUARE", "path": "M 64.6,61.7 L 69.5,66.4 L 69.2,67.6 L 67.1,69.2 L 64.7,69.8 L 63.5,68.5 L 62.3,68.8 L 61.0,65.4 L 61.2,63.1 L 60.8,62.3 L 60.9,60.3 L 62.2,58.7 L 63.9,58.9 L 64.6,61.7 Z", "zl": false}, {"nome": "REPUBLICA", "path": "M 94.9,63.4 L 96.7,62.0 L 98.8,62.3 L 98.6,64.1 L 97.2,66.6 L 97.7,67.9 L 97.4,69.0 L 95.9,68.7 L 95.2,68.1 L 94.4,66.0 L 94.4,64.2 L 94.8,64.0 L 94.9,63.4 Z", "zl": false}, {"nome": "SANTA CECILIA", "path": "M 90.7,59.1 L 91.2,57.7 L 92.6,56.5 L 94.4,59.5 L 94.4,60.0 L 95.8,60.2 L 97.0,62.0 L 96.7,62.0 L 94.9,63.4 L 94.4,64.3 L 91.3,63.9 L 89.8,62.7 L 90.5,61.0 L 90.7,59.1 Z", "zl": false}, {"nome": "SE", "path": "M 98.8,62.3 L 100.9,62.9 L 100.4,64.1 L 100.9,65.2 L 100.8,66.1 L 101.3,67.2 L 101.2,68.3 L 100.7,68.4 L 100.2,69.0 L 97.4,69.0 L 97.7,67.9 L 97.2,66.6 L 98.6,64.1 L 98.8,62.3 Z", "zl": false}, {"nome": "BELA VISTA", "path": "M 96.4,74.5 L 91.1,70.0 L 92.1,68.6 L 94.8,67.2 L 95.4,68.4 L 96.8,69.0 L 97.4,69.0 L 96.7,70.7 L 96.4,74.5 Z", "zl": false}, {"nome": "BOM RETIRO", "path": "M 100.9,62.9 L 97.0,62.0 L 95.8,60.2 L 94.4,60.0 L 94.4,59.5 L 92.6,56.5 L 92.6,56.1 L 101.1,57.0 L 101.0,60.8 L 101.3,61.8 L 100.9,62.9 Z", "zl": false}, {"nome": "CAMBUCI", "path": "M 103.3,76.4 L 103.0,76.1 L 101.1,76.1 L 101.9,71.9 L 101.6,70.8 L 101.2,70.7 L 101.4,69.9 L 100.9,69.7 L 100.7,68.4 L 101.2,68.3 L 101.1,68.0 L 105.7,68.4 L 107.5,72.5 L 106.3,72.9 L 106.0,72.5 L 105.1,72.9 L 104.8,73.9 L 103.2,75.8 L 103.3,76.4 Z", "zl": false}, {"nome": "CONSOLACAO", "path": "M 89.8,62.7 L 92.1,64.2 L 94.4,64.3 L 94.4,66.0 L 94.8,67.2 L 92.1,68.6 L 91.1,70.0 L 90.0,68.9 L 89.1,69.0 L 86.1,67.6 L 86.7,66.4 L 89.0,65.2 L 89.8,62.7 Z", "zl": false}, {"nome": "LIBERDADE", "path": "M 96.4,74.5 L 96.7,70.7 L 97.4,69.0 L 100.2,69.0 L 100.7,68.4 L 100.9,69.7 L 101.4,69.9 L 101.2,70.7 L 101.6,70.8 L 101.9,71.9 L 101.1,76.1 L 99.0,76.2 L 98.5,75.2 L 98.7,75.1 L 96.4,74.5 Z", "zl": false}, {"nome": "MOOCA", "path": "M 113.5,68.2 L 111.8,71.8 L 112.9,72.9 L 114.2,73.2 L 114.2,74.4 L 113.2,74.9 L 112.4,76.7 L 111.5,76.9 L 111.7,77.3 L 109.6,77.2 L 106.0,69.1 L 104.2,66.2 L 110.6,64.8 L 112.2,66.9 L 113.5,68.2 Z", "zl": true}, {"nome": "PARI", "path": "M 103.1,56.8 L 105.3,58.1 L 106.6,58.2 L 107.0,59.5 L 105.0,61.6 L 104.7,61.4 L 103.9,62.2 L 101.3,61.8 L 101.0,60.8 L 101.1,57.0 L 103.1,56.8 Z", "zl": false}, {"nome": "TATUAPE", "path": "M 122.5,67.8 L 122.4,68.9 L 120.1,68.0 L 118.5,67.9 L 118.0,68.1 L 117.3,67.6 L 116.2,67.8 L 115.5,67.5 L 114.9,66.7 L 113.2,59.9 L 115.7,59.2 L 117.6,59.2 L 119.3,58.3 L 121.1,58.2 L 122.6,60.9 L 123.8,61.5 L 124.1,62.1 L 121.2,62.7 L 122.5,67.8 Z", "zl": true}, {"nome": "AGUA RASA", "path": "M 121.5,75.2 L 121.3,77.0 L 118.5,77.0 L 115.6,75.9 L 115.3,75.4 L 114.9,75.4 L 114.9,74.9 L 114.1,74.2 L 114.2,73.3 L 112.9,72.9 L 112.1,72.1 L 111.8,71.8 L 113.5,68.2 L 114.6,67.2 L 114.4,66.9 L 115.1,66.7 L 115.7,67.6 L 117.7,67.9 L 118.0,68.1 L 117.7,69.2 L 119.0,70.7 L 121.7,72.2 L 122.4,73.0 L 121.5,75.2 Z", "zl": true}, {"nome": "BELEM", "path": "M 109.6,59.7 L 111.1,60.4 L 113.2,59.9 L 114.9,66.7 L 114.4,66.9 L 114.6,67.2 L 113.6,68.2 L 112.2,66.9 L 110.6,64.8 L 107.4,65.6 L 106.6,64.5 L 106.1,62.7 L 105.0,61.6 L 107.0,59.5 L 106.6,58.2 L 107.9,58.2 L 109.6,59.7 Z", "zl": true}, {"nome": "BRAS", "path": "M 100.4,64.1 L 101.3,61.8 L 103.9,62.2 L 104.7,61.4 L 106.1,62.7 L 106.6,64.5 L 107.4,65.6 L 104.2,66.2 L 105.7,68.4 L 101.2,68.0 L 100.9,65.2 L 100.4,64.1 Z", "zl": false}, {"nome": "CARRAO", "path": "M 128.8,72.2 L 129.2,71.3 L 127.9,70.6 L 127.3,70.9 L 126.4,70.7 L 126.3,70.3 L 125.6,70.5 L 124.9,68.6 L 123.8,68.9 L 123.5,68.4 L 122.8,69.0 L 122.4,68.7 L 122.5,67.8 L 121.2,62.7 L 124.3,62.1 L 124.9,63.1 L 126.8,63.9 L 128.0,64.1 L 129.7,65.1 L 131.4,66.9 L 133.1,68.0 L 133.5,68.6 L 132.1,69.7 L 131.7,71.3 L 130.6,72.2 L 130.0,73.3 L 129.6,73.6 L 129.4,73.2 L 129.1,73.4 L 128.8,72.2 Z", "zl": true}, {"nome": "VILA FORMOSA", "path": "M 130.1,78.1 L 129.1,77.8 L 128.2,78.0 L 126.5,76.5 L 121.5,75.2 L 122.4,73.0 L 121.7,72.2 L 119.0,70.7 L 117.7,69.2 L 118.0,68.1 L 118.5,67.9 L 120.1,68.0 L 120.9,68.6 L 122.4,68.9 L 122.4,68.7 L 122.8,69.0 L 123.5,68.4 L 123.8,68.9 L 124.9,68.6 L 125.6,70.5 L 126.3,70.3 L 126.4,70.7 L 127.3,70.9 L 127.9,70.6 L 129.2,71.3 L 128.8,72.3 L 129.1,73.4 L 129.4,73.2 L 129.6,73.6 L 128.6,74.5 L 131.1,75.9 L 130.1,78.1 Z", "zl": true}, {"nome": "ARICANDUVA", "path": "M 130.1,78.1 L 131.1,75.9 L 128.6,74.5 L 131.6,71.4 L 132.2,69.9 L 132.1,69.7 L 133.5,68.6 L 137.1,72.9 L 137.4,74.5 L 138.0,75.4 L 138.0,76.7 L 136.5,79.9 L 135.5,79.7 L 134.6,78.9 L 133.5,79.0 L 132.2,78.2 L 130.5,78.4 L 130.1,78.1 Z", "zl": true}, {"nome": "SAO MATEUS", "path": "M 144.1,91.0 L 143.3,91.0 L 143.4,88.8 L 142.7,86.7 L 143.2,86.7 L 142.8,85.5 L 140.6,85.9 L 138.9,86.6 L 139.6,84.7 L 139.4,84.2 L 139.9,81.7 L 138.3,82.2 L 136.5,81.1 L 136.5,79.8 L 138.0,76.7 L 138.0,75.4 L 138.8,76.1 L 140.4,76.4 L 141.1,77.1 L 141.5,77.1 L 141.3,77.3 L 142.2,78.7 L 143.7,78.9 L 146.1,80.6 L 148.3,80.8 L 149.3,81.6 L 149.8,81.3 L 150.0,82.7 L 150.6,83.0 L 151.8,85.5 L 151.6,85.8 L 151.9,86.7 L 151.4,87.8 L 149.7,88.7 L 148.7,88.9 L 147.7,88.0 L 145.8,87.5 L 144.9,90.2 L 144.1,91.0 Z", "zl": true}, {"nome": "SAO RAFAEL", "path": "M 159.3,95.1 L 158.9,95.4 L 158.9,96.6 L 156.4,96.8 L 155.4,97.5 L 154.4,97.5 L 152.7,97.0 L 152.1,96.5 L 151.1,96.9 L 149.1,95.8 L 146.8,95.9 L 145.8,94.1 L 145.8,93.2 L 145.5,92.9 L 145.3,91.7 L 144.1,91.0 L 144.9,90.2 L 145.8,87.5 L 147.7,88.0 L 148.7,88.9 L 149.7,88.7 L 151.4,87.8 L 152.1,86.5 L 153.3,87.2 L 154.6,88.6 L 155.9,88.7 L 158.0,90.5 L 158.8,90.8 L 159.8,92.4 L 159.5,93.1 L 159.3,95.1 Z", "zl": true}, {"nome": "IGUATEMI", "path": "M 149.9,82.3 L 150.6,82.5 L 151.6,81.3 L 154.9,80.8 L 155.5,81.0 L 155.6,80.5 L 156.1,80.4 L 157.0,81.1 L 157.4,80.9 L 158.8,81.4 L 159.1,81.2 L 159.4,81.5 L 162.3,80.6 L 162.7,80.7 L 163.4,81.6 L 163.5,82.1 L 163.7,82.2 L 164.6,84.0 L 166.6,84.8 L 167.0,85.5 L 168.8,87.0 L 169.2,87.8 L 169.0,89.1 L 167.4,91.0 L 166.8,90.7 L 166.3,90.8 L 165.8,92.0 L 166.4,92.8 L 166.3,93.6 L 164.2,95.0 L 163.7,96.3 L 162.2,96.6 L 162.0,97.4 L 161.4,97.9 L 161.0,97.4 L 160.9,96.2 L 159.3,95.1 L 159.5,93.1 L 159.8,92.4 L 159.0,91.1 L 155.9,88.7 L 154.6,88.6 L 153.3,87.2 L 151.9,86.5 L 151.6,85.8 L 151.8,85.5 L 150.6,83.0 L 150.0,82.7 L 149.9,82.3 Z", "zl": true}, {"nome": "VILA PRUDENTE", "path": "M 123.2,85.4 L 122.4,86.6 L 121.4,87.1 L 116.2,83.5 L 115.0,83.0 L 114.8,84.7 L 110.4,78.9 L 109.6,77.2 L 111.7,77.3 L 111.5,76.9 L 112.4,76.7 L 113.2,74.9 L 114.2,74.4 L 115.6,75.9 L 118.5,77.0 L 119.7,77.1 L 119.7,77.5 L 118.8,77.6 L 119.4,79.4 L 120.9,81.2 L 123.3,82.6 L 123.2,83.2 L 123.5,83.4 L 123.0,84.2 L 123.2,85.4 Z", "zl": true}, {"nome": "SAO LUCAS", "path": "M 119.7,77.1 L 121.3,77.0 L 121.5,75.2 L 126.4,76.5 L 127.8,77.4 L 128.9,79.3 L 127.7,82.1 L 130.1,83.2 L 130.8,83.7 L 130.5,84.2 L 131.5,84.6 L 132.0,85.3 L 131.1,86.8 L 131.7,87.7 L 128.3,87.9 L 125.1,85.8 L 124.6,85.1 L 123.1,85.3 L 123.0,84.2 L 123.5,83.4 L 123.2,83.2 L 123.3,82.6 L 120.9,81.2 L 119.4,79.4 L 118.8,77.6 L 119.7,77.5 L 119.7,77.1 Z", "zl": true}, {"nome": "MORUMBI", "path": "M 78.6,74.2 L 79.9,75.5 L 81.4,79.0 L 79.4,85.5 L 78.5,89.7 L 78.2,89.0 L 75.2,88.6 L 74.7,87.7 L 73.5,86.9 L 72.5,87.1 L 70.5,87.0 L 71.3,85.6 L 71.4,84.0 L 72.9,82.4 L 72.3,80.1 L 71.6,78.9 L 75.1,77.5 L 76.4,76.1 L 77.1,74.6 L 78.6,74.2 Z", "zl": false}, {"nome": "RIO PEQUENO", "path": "M 54.4,74.9 L 55.0,74.1 L 55.0,73.7 L 55.4,74.0 L 57.3,73.5 L 57.4,72.2 L 57.8,71.6 L 59.5,71.3 L 59.7,70.5 L 60.1,70.5 L 59.7,69.9 L 61.2,68.7 L 61.6,67.2 L 62.3,68.8 L 63.5,68.5 L 64.7,69.8 L 65.8,69.7 L 66.3,71.1 L 65.7,71.5 L 65.9,71.8 L 66.2,71.6 L 66.5,72.0 L 66.2,72.3 L 66.7,72.8 L 66.5,73.1 L 67.3,74.2 L 68.2,74.7 L 67.3,74.8 L 65.4,76.4 L 64.3,76.1 L 64.0,77.0 L 64.1,77.8 L 63.6,77.9 L 63.4,78.3 L 62.6,78.2 L 62.0,78.8 L 59.2,78.3 L 57.9,77.6 L 56.5,77.7 L 55.4,76.1 L 54.6,75.7 L 54.8,74.9 L 54.4,74.9 Z", "zl": false}, {"nome": "VILA SONIA", "path": "M 62.2,79.3 L 62.4,78.9 L 67.6,78.3 L 68.3,79.9 L 69.1,79.5 L 69.5,78.7 L 71.3,77.5 L 71.7,78.0 L 71.6,78.9 L 72.8,81.4 L 72.8,82.7 L 71.4,84.0 L 71.2,85.8 L 69.5,88.0 L 68.7,88.1 L 68.0,88.7 L 66.8,88.1 L 65.2,88.1 L 64.1,88.8 L 63.4,85.6 L 64.3,84.6 L 63.9,84.6 L 63.6,83.8 L 61.6,83.0 L 60.9,81.6 L 61.4,81.0 L 62.9,80.3 L 62.5,79.2 L 62.2,79.3 Z", "zl": false}, {"nome": "BUTANTA", "path": "M 66.3,71.1 L 65.8,69.7 L 68.9,68.0 L 69.5,66.4 L 77.0,70.6 L 78.6,74.2 L 77.1,74.6 L 76.4,76.1 L 75.0,77.5 L 71.6,78.9 L 71.7,78.0 L 71.3,77.5 L 69.5,78.7 L 69.1,79.5 L 68.3,79.9 L 67.6,78.3 L 65.5,78.4 L 64.1,78.9 L 62.0,78.9 L 62.6,78.2 L 63.4,78.3 L 63.6,77.9 L 64.1,77.8 L 64.0,77.0 L 64.3,76.1 L 65.4,76.4 L 67.3,74.8 L 68.2,74.8 L 67.3,74.2 L 66.5,73.1 L 66.7,72.8 L 66.2,72.3 L 66.5,72.0 L 66.2,71.6 L 65.9,71.8 L 65.7,71.5 L 66.3,71.1 Z", "zl": false}, {"nome": "RAPOSO TAVARES", "path": "M 52.7,75.7 L 53.4,74.8 L 54.8,74.9 L 54.6,75.7 L 55.4,76.1 L 56.5,77.7 L 57.9,77.6 L 59.2,78.3 L 62.4,78.9 L 62.2,79.3 L 62.5,79.2 L 62.9,80.3 L 61.1,81.2 L 60.4,82.1 L 58.7,83.4 L 57.0,83.4 L 56.9,83.9 L 56.2,84.5 L 56.2,84.2 L 55.4,84.1 L 54.8,84.6 L 54.0,84.3 L 52.3,85.3 L 51.2,84.8 L 50.6,85.3 L 50.2,84.7 L 49.6,84.7 L 49.2,85.8 L 46.5,86.2 L 46.7,84.8 L 46.2,83.2 L 47.0,80.8 L 47.4,80.4 L 46.8,79.7 L 47.2,79.2 L 46.9,78.4 L 48.5,77.7 L 50.8,77.6 L 50.9,77.0 L 51.6,76.1 L 52.7,75.7 Z", "zl": false}, {"nome": "PINHEIROS", "path": "M 78.6,74.2 L 77.4,71.2 L 79.7,69.0 L 80.5,66.8 L 81.2,65.8 L 81.0,65.3 L 83.6,66.8 L 84.9,66.9 L 85.6,67.3 L 84.1,69.2 L 85.6,71.6 L 85.4,71.7 L 85.8,72.0 L 85.3,72.7 L 87.5,75.7 L 86.8,75.9 L 85.3,76.8 L 83.8,76.9 L 82.0,78.8 L 81.4,78.9 L 79.9,75.5 L 78.6,74.2 Z", "zl": false}, {"nome": "ALTO DE PINHEIROS", "path": "M 79.7,63.9 L 81.2,65.8 L 80.5,66.8 L 79.7,69.0 L 77.4,71.2 L 76.7,70.4 L 69.9,66.7 L 68.6,65.6 L 71.3,62.9 L 72.8,62.8 L 73.3,62.4 L 74.6,62.2 L 76.0,62.4 L 76.4,63.2 L 77.5,63.7 L 79.7,63.9 Z", "zl": false}, {"nome": "ITAIM BIBI", "path": "M 82.8,91.7 L 81.1,91.4 L 80.1,90.9 L 79.4,90.0 L 78.5,89.7 L 79.4,85.5 L 81.4,78.9 L 82.0,78.8 L 83.8,76.9 L 85.3,76.8 L 86.8,75.9 L 87.5,75.7 L 87.9,78.0 L 87.1,80.2 L 86.4,84.7 L 85.4,87.6 L 82.8,91.7 Z", "zl": false}, {"nome": "JARDIM PAULISTA", "path": "M 87.9,78.0 L 87.6,75.6 L 85.3,72.7 L 85.8,72.0 L 85.4,71.7 L 85.6,71.6 L 84.1,69.2 L 85.6,67.3 L 89.1,69.0 L 90.0,68.9 L 94.1,72.7 L 90.5,76.3 L 87.9,78.0 Z", "zl": false}, {"nome": "CAMPO LIMPO", "path": "M 63.5,86.0 L 63.9,88.4 L 66.6,94.3 L 65.5,96.0 L 65.0,96.2 L 64.7,97.3 L 63.9,97.9 L 61.7,98.5 L 61.4,99.4 L 59.2,101.8 L 58.3,100.8 L 55.7,99.5 L 55.5,100.3 L 52.2,98.6 L 51.3,99.4 L 51.3,98.6 L 52.2,97.8 L 52.8,96.4 L 53.4,96.1 L 53.6,95.7 L 54.7,95.5 L 55.8,94.6 L 56.2,93.2 L 58.3,92.1 L 59.5,90.1 L 60.7,88.9 L 60.9,88.1 L 62.3,86.9 L 63.2,86.7 L 63.5,86.0 Z", "zl": false}, {"nome": "CAPAO REDONDO", "path": "M 49.7,114.6 L 49.9,113.7 L 49.7,113.0 L 48.5,111.2 L 48.8,111.0 L 48.8,110.4 L 49.2,109.6 L 49.1,108.7 L 50.5,106.0 L 50.8,102.6 L 51.6,100.0 L 51.3,99.4 L 51.8,98.8 L 52.3,98.6 L 53.7,99.5 L 55.2,99.9 L 55.5,100.3 L 55.7,99.5 L 56.7,99.9 L 57.1,100.4 L 58.3,100.8 L 59.2,101.8 L 61.4,99.4 L 61.5,99.0 L 63.2,99.2 L 61.7,102.5 L 61.6,103.3 L 60.6,104.5 L 60.2,106.9 L 58.5,109.7 L 56.9,108.4 L 56.8,107.9 L 56.5,108.0 L 54.8,111.9 L 53.6,112.1 L 53.6,111.8 L 52.3,111.0 L 52.1,111.3 L 51.9,110.9 L 51.8,111.1 L 52.3,112.5 L 51.8,113.3 L 51.9,113.8 L 50.7,113.9 L 50.6,114.3 L 49.7,114.6 Z", "zl": false}, {"nome": "VILA ANDRADE", "path": "M 78.5,89.7 L 77.8,90.6 L 75.3,91.9 L 71.6,96.3 L 71.1,97.7 L 64.9,96.4 L 66.0,95.4 L 66.6,94.3 L 64.1,88.8 L 65.1,88.1 L 66.8,88.1 L 68.1,88.7 L 68.7,88.1 L 69.5,88.0 L 70.5,87.0 L 72.5,87.1 L 73.3,86.9 L 74.7,87.7 L 75.2,88.6 L 78.2,89.0 L 78.5,89.7 Z", "zl": false}, {"nome": "JARDIM ANGELA", "path": "M 58.1,134.2 L 55.8,133.4 L 56.1,132.8 L 56.0,132.2 L 55.1,131.8 L 54.5,132.6 L 54.1,131.6 L 52.7,131.1 L 52.8,130.8 L 52.3,130.6 L 51.8,129.7 L 51.4,129.6 L 51.2,128.6 L 50.9,128.7 L 50.3,128.4 L 50.2,127.0 L 49.5,125.9 L 49.8,124.9 L 49.5,123.3 L 49.9,122.6 L 49.7,122.3 L 49.8,120.9 L 50.0,120.6 L 50.4,120.8 L 51.1,120.2 L 51.7,117.3 L 51.4,116.1 L 48.6,115.3 L 49.0,114.6 L 49.9,114.7 L 50.6,114.3 L 50.7,113.9 L 51.9,113.8 L 51.8,113.3 L 52.3,112.5 L 51.8,111.1 L 51.9,110.9 L 52.1,111.3 L 52.3,111.0 L 53.6,111.8 L 53.6,112.1 L 54.8,111.9 L 56.5,108.0 L 56.8,107.9 L 56.9,108.4 L 58.5,109.7 L 60.2,106.9 L 60.4,105.9 L 61.1,106.4 L 61.4,107.8 L 62.2,107.7 L 64.1,108.1 L 63.9,109.0 L 64.3,109.7 L 64.2,110.1 L 62.9,111.4 L 63.5,112.7 L 62.3,113.9 L 62.1,114.8 L 62.4,115.6 L 64.2,116.1 L 62.7,119.4 L 64.8,120.3 L 67.1,123.3 L 68.2,124.0 L 70.2,124.2 L 70.3,125.7 L 70.2,127.0 L 69.3,128.6 L 68.4,129.3 L 67.0,129.8 L 65.8,129.8 L 62.8,128.5 L 60.7,128.0 L 60.0,128.2 L 59.4,129.6 L 59.2,132.9 L 58.1,134.2 Z", "zl": false}, {"nome": "JARDIM SAO LUIS", "path": "M 64.2,116.1 L 62.4,115.6 L 62.1,114.9 L 62.3,113.9 L 63.5,112.7 L 62.9,111.4 L 64.2,110.1 L 64.3,109.7 L 63.9,109.0 L 64.1,108.0 L 62.2,107.7 L 61.4,107.8 L 61.0,106.4 L 60.4,105.9 L 60.6,104.5 L 61.6,103.3 L 61.7,102.5 L 63.2,99.2 L 61.5,99.0 L 61.6,98.8 L 62.1,98.2 L 63.1,98.1 L 64.5,97.5 L 64.9,96.4 L 66.0,96.8 L 71.1,97.7 L 71.2,99.2 L 73.1,101.7 L 72.5,101.9 L 71.5,105.6 L 70.7,106.2 L 70.9,106.6 L 71.4,114.3 L 72.6,118.5 L 70.6,121.9 L 70.1,123.3 L 70.2,124.2 L 68.2,124.0 L 67.1,123.3 L 64.8,120.3 L 62.7,119.4 L 64.2,116.1 Z", "zl": false}, {"nome": "SOCORRO", "path": "M 73.1,101.7 L 75.4,103.7 L 78.0,108.4 L 79.3,110.0 L 80.2,111.7 L 79.6,112.2 L 78.1,117.5 L 76.9,117.5 L 74.9,118.6 L 74.2,118.7 L 72.6,118.5 L 71.8,115.9 L 71.4,114.3 L 70.9,106.6 L 70.7,106.2 L 71.5,105.6 L 72.5,101.9 L 73.1,101.7 Z", "zl": false}, {"nome": "CIDADE DUTRA", "path": "M 69.3,128.6 L 70.2,127.0 L 70.1,123.3 L 70.6,121.9 L 72.6,118.5 L 74.9,118.6 L 76.9,117.5 L 78.1,117.5 L 79.6,112.2 L 80.2,111.7 L 82.7,115.4 L 84.0,116.1 L 87.4,117.1 L 88.0,118.2 L 88.1,120.2 L 89.2,121.8 L 87.9,124.8 L 87.7,125.1 L 86.3,125.3 L 84.7,126.1 L 83.9,126.8 L 83.6,127.7 L 82.9,128.1 L 82.5,127.8 L 82.3,127.2 L 82.5,125.7 L 82.1,124.9 L 81.4,124.3 L 81.1,125.9 L 77.0,131.4 L 75.4,135.2 L 75.4,138.1 L 74.7,137.3 L 73.5,137.0 L 71.4,137.3 L 71.2,136.9 L 71.6,136.5 L 71.1,135.0 L 71.6,134.3 L 70.9,134.2 L 70.6,133.8 L 71.2,132.6 L 71.0,131.2 L 69.3,128.6 Z", "zl": false}, {"nome": "GRAJAU", "path": "M 91.8,123.3 L 93.2,125.9 L 94.0,128.8 L 94.5,132.2 L 95.5,135.0 L 101.1,141.9 L 101.7,143.0 L 101.9,145.0 L 101.7,153.0 L 101.3,154.5 L 98.7,157.5 L 98.5,158.2 L 98.5,160.2 L 96.4,160.9 L 92.3,164.3 L 90.9,164.5 L 89.5,164.3 L 88.2,163.4 L 85.8,163.5 L 84.9,163.2 L 84.4,163.6 L 84.3,164.5 L 83.1,164.3 L 82.8,165.0 L 82.0,165.3 L 80.7,164.4 L 80.1,161.8 L 79.8,159.2 L 78.0,154.3 L 78.6,150.5 L 75.4,140.6 L 75.5,135.1 L 77.1,131.2 L 81.1,125.9 L 81.4,124.3 L 82.1,124.9 L 82.5,125.7 L 82.3,127.2 L 82.5,127.8 L 82.9,128.1 L 83.6,127.7 L 83.9,126.8 L 84.7,126.1 L 86.3,125.3 L 87.7,125.1 L 89.2,121.8 L 91.2,122.7 L 91.8,123.3 Z", "zl": false}, {"nome": "MARSILAC", "path": "M 105.8,182.6 L 105.0,183.5 L 105.3,184.2 L 105.3,185.4 L 106.3,185.6 L 105.8,186.7 L 106.2,187.3 L 106.1,188.3 L 105.6,188.7 L 106.1,190.1 L 105.8,190.5 L 105.2,189.4 L 105.3,190.4 L 104.5,190.9 L 103.8,190.7 L 104.2,192.6 L 105.0,193.1 L 106.7,193.0 L 106.8,193.5 L 106.1,194.1 L 106.7,195.2 L 106.4,195.7 L 106.6,196.1 L 105.5,197.1 L 106.7,198.2 L 106.9,199.2 L 105.7,200.5 L 106.3,200.7 L 106.2,201.4 L 105.6,201.8 L 105.8,202.2 L 105.2,202.5 L 105.2,203.4 L 104.9,203.4 L 105.0,203.1 L 104.4,202.6 L 103.5,202.8 L 102.6,203.9 L 101.5,204.0 L 101.2,204.4 L 100.0,204.7 L 99.6,205.2 L 98.1,206.0 L 98.4,206.6 L 98.2,207.2 L 98.7,208.1 L 98.7,209.5 L 99.9,210.3 L 99.5,210.8 L 98.6,211.0 L 98.2,211.7 L 97.4,211.5 L 96.5,212.7 L 96.0,212.7 L 94.0,213.6 L 93.4,213.6 L 93.2,212.9 L 92.0,211.5 L 91.0,211.2 L 90.3,209.6 L 86.8,209.6 L 86.4,210.1 L 85.8,209.6 L 84.6,210.0 L 83.5,209.5 L 83.5,209.1 L 83.0,208.4 L 81.5,208.5 L 81.0,207.9 L 80.6,209.1 L 80.1,209.8 L 79.3,209.7 L 79.1,210.2 L 77.9,210.6 L 76.9,210.1 L 76.3,210.5 L 76.4,210.8 L 76.1,210.9 L 75.8,211.8 L 74.9,212.1 L 75.0,211.7 L 74.4,211.6 L 73.4,211.9 L 72.3,210.9 L 71.7,211.5 L 71.3,211.2 L 70.6,211.2 L 70.3,212.0 L 69.9,211.6 L 69.4,212.0 L 67.9,211.4 L 67.6,210.7 L 66.1,210.7 L 66.1,211.0 L 65.6,211.3 L 64.3,211.4 L 63.8,212.3 L 63.3,212.1 L 63.2,213.2 L 62.8,213.3 L 62.4,214.0 L 61.7,214.4 L 61.6,214.1 L 60.7,214.3 L 60.3,215.0 L 59.1,214.7 L 58.3,216.0 L 57.5,215.8 L 57.3,215.2 L 56.7,214.7 L 57.0,213.8 L 57.8,213.7 L 57.9,213.9 L 58.7,213.0 L 58.3,212.1 L 58.9,211.9 L 59.2,210.7 L 59.9,210.1 L 59.7,209.6 L 60.5,209.6 L 60.4,208.9 L 60.8,208.9 L 61.0,208.4 L 60.7,208.1 L 61.6,207.0 L 61.4,206.3 L 62.1,206.1 L 62.7,204.6 L 62.2,204.4 L 61.8,204.7 L 61.5,204.4 L 61.1,204.7 L 61.0,203.7 L 60.1,203.0 L 60.0,202.4 L 60.4,201.4 L 60.0,201.5 L 59.0,200.6 L 58.4,201.0 L 58.2,200.6 L 57.8,200.8 L 57.0,200.2 L 57.1,199.4 L 56.7,199.6 L 56.5,199.1 L 56.9,198.4 L 56.5,198.0 L 56.9,197.3 L 54.7,196.8 L 53.9,195.9 L 54.1,195.6 L 53.2,194.3 L 52.4,194.2 L 51.1,195.1 L 50.2,193.8 L 48.1,193.3 L 47.2,193.6 L 47.2,192.2 L 46.7,191.2 L 46.8,190.4 L 46.0,187.7 L 45.9,186.8 L 46.2,186.7 L 45.6,186.3 L 45.9,185.9 L 45.5,184.8 L 45.9,184.5 L 45.6,184.5 L 45.5,184.2 L 45.9,182.6 L 46.5,182.3 L 46.6,181.7 L 47.1,181.3 L 47.0,180.8 L 47.7,179.9 L 47.6,178.6 L 47.9,178.5 L 47.5,178.0 L 47.3,178.3 L 47.0,177.7 L 47.0,176.8 L 47.2,176.9 L 46.9,176.4 L 48.5,177.0 L 48.8,177.6 L 48.8,178.5 L 49.2,178.8 L 50.1,178.6 L 52.7,179.1 L 56.0,178.6 L 56.4,169.9 L 57.0,170.4 L 58.3,170.6 L 58.9,170.1 L 60.1,170.0 L 79.2,176.3 L 93.3,177.0 L 93.4,177.9 L 94.3,179.7 L 95.8,181.6 L 96.6,183.5 L 96.6,184.6 L 105.8,182.6 Z", "zl": false}, {"nome": "PARELHEIROS", "path": "M 98.5,160.2 L 98.6,163.0 L 99.1,165.5 L 103.9,168.7 L 103.5,169.9 L 103.5,171.1 L 104.0,171.7 L 104.1,172.3 L 103.8,172.6 L 104.1,173.2 L 103.7,173.9 L 103.6,177.5 L 104.5,181.3 L 106.0,182.4 L 96.6,184.6 L 96.6,183.5 L 95.8,181.6 L 94.3,179.7 L 93.4,177.9 L 93.3,177.0 L 79.2,176.3 L 60.1,170.0 L 58.9,170.1 L 58.3,170.5 L 57.0,170.4 L 56.4,169.9 L 56.4,166.6 L 55.6,165.7 L 55.2,164.7 L 55.4,164.3 L 55.1,164.0 L 55.4,163.3 L 55.0,162.1 L 56.1,162.1 L 56.9,162.5 L 59.7,162.1 L 60.2,161.3 L 60.3,160.0 L 60.1,159.5 L 59.4,159.5 L 59.4,159.3 L 59.9,158.8 L 60.2,157.2 L 56.9,154.0 L 54.3,152.6 L 53.7,152.6 L 50.7,151.7 L 48.8,151.7 L 47.8,151.3 L 49.0,150.0 L 49.0,148.8 L 50.2,148.1 L 50.2,147.5 L 50.8,146.3 L 51.4,145.9 L 51.6,145.3 L 51.9,145.4 L 52.3,145.0 L 52.0,144.2 L 52.7,144.1 L 52.1,143.8 L 52.2,143.2 L 51.4,142.9 L 51.6,142.6 L 51.0,142.1 L 51.2,141.6 L 51.0,141.1 L 52.2,139.9 L 52.2,139.4 L 52.6,139.7 L 52.6,139.2 L 54.0,137.9 L 54.4,138.0 L 54.2,139.1 L 54.7,138.8 L 54.9,139.1 L 55.3,138.8 L 55.0,137.9 L 55.3,137.5 L 55.6,137.7 L 55.7,137.3 L 56.1,137.3 L 56.7,137.6 L 57.1,137.3 L 57.0,137.0 L 57.3,137.1 L 57.5,136.5 L 57.9,136.2 L 57.9,135.8 L 58.1,135.9 L 58.3,135.4 L 58.0,135.4 L 58.3,134.7 L 58.1,134.7 L 58.1,134.2 L 59.2,132.9 L 59.4,129.6 L 60.0,128.2 L 60.7,128.0 L 62.8,128.5 L 65.8,129.8 L 67.0,129.8 L 68.4,129.3 L 69.3,128.6 L 71.0,131.2 L 71.2,132.6 L 70.6,133.8 L 70.9,134.2 L 71.6,134.3 L 71.1,135.0 L 71.6,136.5 L 71.2,136.9 L 71.4,137.3 L 73.5,137.0 L 74.7,137.3 L 75.4,138.1 L 75.4,140.7 L 78.6,150.4 L 78.0,154.1 L 79.8,159.2 L 80.1,161.8 L 80.7,164.4 L 82.1,165.3 L 82.8,165.0 L 83.1,164.3 L 84.3,164.5 L 84.4,163.6 L 85.2,163.1 L 85.8,163.5 L 88.2,163.4 L 89.5,164.3 L 90.9,164.5 L 92.3,164.3 L 96.4,160.9 L 98.5,160.2 Z", "zl": false}, {"nome": "CIDADE TIRADENTES", "path": "M 173.2,73.6 L 174.0,74.7 L 174.8,75.0 L 174.5,75.6 L 173.2,76.0 L 173.1,76.4 L 174.3,77.9 L 174.4,78.6 L 175.1,79.2 L 175.1,79.9 L 174.2,79.5 L 173.7,80.2 L 173.1,82.0 L 173.4,82.9 L 173.0,83.4 L 172.0,83.5 L 170.7,84.2 L 170.4,83.9 L 169.7,83.9 L 168.4,85.2 L 168.6,85.7 L 169.4,86.1 L 169.8,87.0 L 169.7,88.0 L 169.1,88.3 L 169.2,87.8 L 168.6,86.8 L 167.0,85.5 L 166.6,84.8 L 164.6,84.0 L 163.7,82.2 L 163.5,82.1 L 163.6,81.8 L 162.9,80.8 L 163.9,78.9 L 163.6,76.3 L 163.0,75.3 L 162.8,75.5 L 162.2,75.3 L 161.3,74.1 L 162.8,71.0 L 164.0,71.4 L 165.1,70.9 L 166.6,71.3 L 167.9,72.6 L 170.3,74.1 L 171.1,73.7 L 172.0,74.0 L 173.2,73.6 Z", "zl": false}, {"nome": "PERUS", "path": "M 53.3,19.8 L 54.3,19.3 L 53.8,18.0 L 54.0,17.7 L 54.4,17.8 L 54.8,17.5 L 56.1,17.7 L 55.9,17.4 L 56.5,17.1 L 57.8,17.3 L 58.0,14.5 L 58.3,14.3 L 58.7,14.6 L 58.8,13.9 L 59.8,13.2 L 59.7,13.6 L 60.6,13.9 L 60.9,13.6 L 62.7,14.0 L 63.5,14.9 L 66.5,14.7 L 68.3,14.3 L 69.4,15.9 L 72.4,16.8 L 73.1,17.7 L 72.9,19.2 L 73.8,20.4 L 74.8,20.5 L 75.7,20.2 L 76.1,21.2 L 76.1,23.0 L 76.5,23.5 L 76.3,24.9 L 74.0,25.3 L 73.5,26.7 L 72.1,27.1 L 71.7,26.4 L 71.6,25.9 L 72.0,25.7 L 71.8,25.6 L 70.8,25.8 L 70.4,25.3 L 70.3,26.1 L 69.2,25.0 L 67.5,24.8 L 66.0,25.1 L 64.8,26.3 L 64.5,27.6 L 64.8,27.9 L 64.6,28.2 L 60.5,28.5 L 60.4,27.5 L 60.7,27.0 L 60.2,26.3 L 60.6,25.8 L 60.0,24.7 L 59.3,24.2 L 58.7,24.4 L 57.7,24.2 L 57.3,23.6 L 57.3,22.9 L 57.0,22.6 L 56.9,22.2 L 55.3,20.2 L 53.3,19.8 Z", "zl": false}, {"nome": "ANHANGUERA", "path": "M 56.5,41.8 L 55.4,41.0 L 55.7,39.6 L 53.1,39.6 L 51.4,37.6 L 49.2,41.6 L 48.7,41.3 L 49.0,40.2 L 47.4,38.2 L 47.3,36.2 L 46.5,35.0 L 46.3,32.0 L 45.6,31.3 L 45.6,30.0 L 45.2,29.4 L 44.6,29.1 L 44.1,27.9 L 43.1,27.4 L 42.2,25.8 L 42.4,24.9 L 43.1,24.6 L 43.3,24.0 L 42.4,22.0 L 41.8,21.7 L 41.3,21.0 L 41.8,20.5 L 41.6,19.5 L 42.2,18.5 L 42.9,18.8 L 42.8,18.6 L 43.2,18.5 L 43.0,18.3 L 43.7,17.9 L 44.8,18.2 L 45.5,17.7 L 46.1,18.0 L 46.8,18.0 L 47.0,17.6 L 46.8,17.4 L 48.3,17.0 L 47.8,16.7 L 48.3,16.4 L 49.5,17.8 L 49.5,18.2 L 48.9,18.6 L 49.2,19.0 L 49.5,18.8 L 50.1,19.0 L 49.9,18.6 L 51.0,18.0 L 51.7,18.6 L 51.5,18.9 L 52.6,19.0 L 52.2,19.3 L 52.6,19.6 L 52.7,19.3 L 53.2,19.8 L 55.1,20.0 L 56.5,21.4 L 57.0,22.6 L 57.3,22.8 L 57.2,23.3 L 57.7,24.2 L 58.6,24.4 L 59.3,24.2 L 60.5,25.5 L 60.2,26.3 L 60.7,26.9 L 60.4,27.5 L 60.6,28.2 L 60.5,28.9 L 59.6,30.0 L 59.6,32.2 L 59.1,32.9 L 59.2,33.3 L 58.2,34.0 L 58.0,35.5 L 56.5,35.7 L 56.3,40.2 L 56.5,41.8 Z", "zl": false}, {"nome": "SAPOPEMBA", "path": "M 130.8,83.7 L 127.7,82.1 L 128.9,79.3 L 128.2,78.0 L 129.1,77.8 L 130.5,78.4 L 132.2,78.2 L 133.5,79.0 L 134.6,78.9 L 135.5,79.7 L 136.5,79.9 L 136.5,81.1 L 137.8,82.0 L 138.9,82.2 L 139.9,81.7 L 139.4,84.2 L 139.6,84.7 L 138.9,86.6 L 140.6,85.9 L 142.8,85.5 L 143.2,86.7 L 142.7,86.7 L 143.4,88.8 L 143.3,91.0 L 142.5,90.6 L 141.5,91.2 L 140.7,91.1 L 140.5,91.5 L 138.5,90.9 L 137.7,91.5 L 136.6,91.6 L 135.1,90.4 L 134.5,89.3 L 133.3,89.0 L 133.0,88.5 L 131.7,87.7 L 131.1,86.8 L 132.0,85.3 L 131.4,84.5 L 130.5,84.2 L 130.8,83.7 Z", "zl": true}, {"nome": "SACOMA", "path": "M 114.5,87.1 L 113.7,91.6 L 114.2,92.7 L 114.0,93.7 L 113.2,94.6 L 113.7,96.6 L 113.3,97.9 L 109.8,100.4 L 108.9,100.5 L 107.7,101.4 L 106.7,101.5 L 104.4,102.8 L 103.8,102.1 L 104.6,101.0 L 104.4,100.0 L 105.0,97.2 L 104.6,96.4 L 105.2,96.1 L 106.0,94.0 L 105.1,90.6 L 107.2,85.2 L 109.1,83.8 L 111.8,86.4 L 114.5,87.1 Z", "zl": false}, {"nome": "CURSINO", "path": "M 100.6,88.9 L 100.4,86.2 L 102.7,80.8 L 102.8,81.3 L 104.0,82.3 L 104.6,85.9 L 106.1,86.3 L 106.5,87.2 L 105.1,90.6 L 106.0,94.2 L 105.5,95.0 L 105.2,96.1 L 104.6,96.4 L 105.0,97.2 L 104.4,100.0 L 104.6,101.0 L 104.0,102.0 L 103.3,102.0 L 102.4,102.6 L 102.1,103.3 L 100.8,103.2 L 100.7,105.5 L 99.6,106.8 L 99.1,105.1 L 99.9,104.4 L 98.8,102.7 L 98.6,100.7 L 98.6,100.4 L 99.5,100.6 L 99.6,99.2 L 101.0,99.5 L 101.3,99.0 L 100.5,96.6 L 100.5,95.7 L 99.7,95.8 L 99.9,92.7 L 100.6,88.9 Z", "zl": false}, {"nome": "IPIRANGA", "path": "M 104.5,77.3 L 103.3,76.4 L 103.2,75.8 L 104.8,73.9 L 105.1,72.9 L 106.0,72.5 L 106.3,72.9 L 107.5,72.5 L 110.2,78.7 L 114.8,84.7 L 114.5,87.1 L 111.8,86.4 L 109.1,83.8 L 107.3,85.1 L 106.5,87.2 L 106.1,86.3 L 104.6,85.9 L 104.0,82.2 L 102.8,81.3 L 102.6,80.8 L 102.9,79.3 L 103.5,78.1 L 104.5,77.3 Z", "zl": false}, {"nome": "MOEMA", "path": "M 92.7,74.2 L 93.6,74.8 L 93.5,76.6 L 94.5,78.2 L 94.4,79.6 L 93.9,80.1 L 94.2,80.7 L 93.8,80.7 L 93.7,81.1 L 93.3,85.4 L 90.4,88.9 L 88.7,88.2 L 86.8,87.0 L 85.9,85.9 L 86.6,83.9 L 87.1,80.2 L 87.8,78.1 L 90.5,76.3 L 92.7,74.2 Z", "zl": false}, {"nome": "SAUDE", "path": "M 94.9,93.6 L 94.5,93.0 L 93.6,92.8 L 92.3,90.1 L 90.3,88.9 L 93.3,85.5 L 93.6,82.8 L 95.9,83.1 L 101.7,83.1 L 100.4,86.3 L 100.7,88.4 L 99.9,92.7 L 96.3,92.8 L 94.9,93.6 Z", "zl": false}, {"nome": "VILA MARIANA", "path": "M 95.9,83.1 L 93.6,82.8 L 93.7,81.1 L 93.8,80.7 L 94.2,80.7 L 93.9,80.2 L 94.4,79.6 L 94.5,78.2 L 93.5,76.6 L 93.6,74.8 L 92.7,74.2 L 94.1,72.7 L 96.3,74.4 L 98.7,75.1 L 98.5,75.2 L 99.0,76.2 L 103.0,76.1 L 104.5,77.3 L 103.5,78.1 L 103.0,79.0 L 102.5,81.5 L 101.7,83.1 L 95.9,83.1 Z", "zl": false}, {"nome": "PEDREIRA", "path": "M 92.6,125.2 L 91.8,123.3 L 91.2,122.7 L 89.2,121.8 L 88.3,120.8 L 88.0,118.2 L 87.4,117.1 L 83.2,115.7 L 83.7,115.3 L 84.0,114.2 L 85.1,114.2 L 85.7,113.5 L 87.2,112.7 L 87.8,111.9 L 90.5,112.4 L 92.9,110.9 L 94.0,112.7 L 94.9,112.8 L 95.2,113.3 L 95.4,113.2 L 95.6,114.0 L 97.8,113.3 L 98.2,112.7 L 98.7,112.8 L 99.4,114.0 L 99.1,114.5 L 100.0,115.0 L 100.2,116.0 L 100.8,116.5 L 101.5,116.5 L 101.6,117.6 L 103.8,118.4 L 103.7,119.2 L 103.3,119.9 L 101.9,121.0 L 100.4,121.1 L 99.6,122.2 L 97.4,124.2 L 95.8,124.9 L 92.6,125.2 Z", "zl": false}, {"nome": "CIDADE ADEMAR", "path": "M 95.5,106.5 L 95.8,106.3 L 97.4,106.7 L 98.7,107.7 L 99.4,107.0 L 99.7,107.7 L 100.3,108.1 L 99.5,108.7 L 99.6,108.8 L 98.7,110.5 L 98.9,110.7 L 98.7,111.8 L 98.3,112.0 L 97.8,113.3 L 95.6,114.0 L 95.4,113.2 L 95.2,113.3 L 94.9,112.8 L 94.0,112.7 L 92.9,110.9 L 90.5,112.4 L 88.1,112.0 L 87.7,111.6 L 87.9,109.5 L 87.7,109.3 L 87.7,108.4 L 87.9,107.2 L 87.7,106.8 L 88.4,106.5 L 85.4,104.4 L 85.0,103.1 L 84.9,100.4 L 87.1,97.6 L 88.2,100.5 L 89.8,102.2 L 90.6,103.9 L 90.9,104.2 L 91.0,103.7 L 91.3,103.7 L 93.4,105.2 L 94.4,105.2 L 95.1,105.7 L 95.5,106.5 Z", "zl": false}, {"nome": "JACANA", "path": "M 120.3,46.5 L 119.2,45.7 L 117.1,41.7 L 114.9,42.2 L 113.6,43.5 L 113.2,43.2 L 113.1,42.2 L 111.8,40.9 L 111.6,40.3 L 111.0,40.5 L 110.0,39.9 L 111.5,38.8 L 112.2,38.9 L 113.2,37.2 L 114.0,36.7 L 112.8,36.4 L 112.8,36.2 L 114.5,34.6 L 115.1,33.3 L 115.4,33.2 L 115.4,32.3 L 115.8,31.5 L 115.5,31.3 L 115.3,30.0 L 118.1,29.6 L 117.3,27.6 L 117.6,27.5 L 118.5,28.0 L 118.1,28.8 L 119.2,29.8 L 119.0,31.6 L 118.6,31.9 L 118.1,34.9 L 117.5,35.6 L 117.5,37.2 L 119.0,40.4 L 120.1,41.8 L 120.4,43.3 L 120.3,46.5 Z", "zl": false}, {"nome": "TREMEMBE", "path": "M 110.0,39.9 L 107.4,38.5 L 105.5,39.0 L 104.8,38.2 L 104.5,38.3 L 104.1,39.0 L 103.7,38.9 L 103.7,39.1 L 101.3,38.5 L 100.5,38.9 L 99.7,38.2 L 99.5,37.6 L 98.7,37.4 L 97.7,35.2 L 98.0,34.1 L 97.4,33.7 L 99.3,30.9 L 98.5,28.9 L 98.6,27.3 L 99.4,27.3 L 99.5,26.6 L 100.7,25.6 L 102.2,25.4 L 102.4,24.9 L 101.9,23.4 L 102.7,23.7 L 102.8,24.3 L 104.0,23.8 L 104.8,23.9 L 105.0,23.5 L 104.5,22.9 L 104.4,21.9 L 105.4,21.4 L 105.1,20.4 L 106.1,18.4 L 106.9,17.3 L 107.5,17.0 L 108.2,17.1 L 109.0,16.6 L 109.1,15.6 L 108.5,15.1 L 108.5,14.4 L 109.6,13.5 L 110.7,13.4 L 112.2,11.9 L 113.5,11.3 L 113.8,10.7 L 114.4,10.6 L 114.5,9.1 L 114.9,9.5 L 115.8,9.6 L 117.1,10.3 L 117.7,10.3 L 119.0,8.7 L 120.5,7.8 L 121.5,6.6 L 122.0,6.5 L 123.1,4.3 L 123.8,4.0 L 124.3,4.4 L 125.8,4.6 L 126.3,5.3 L 127.8,6.2 L 127.3,7.3 L 127.4,8.1 L 125.0,10.4 L 125.2,12.9 L 124.8,13.7 L 121.5,17.6 L 120.5,18.2 L 121.7,19.2 L 121.7,21.0 L 121.3,21.7 L 120.7,21.6 L 118.7,23.1 L 118.3,24.2 L 118.7,24.7 L 118.9,27.0 L 118.5,28.0 L 117.9,27.5 L 117.3,27.6 L 118.1,29.6 L 115.3,30.0 L 115.5,31.3 L 115.8,31.5 L 115.4,32.3 L 115.4,33.2 L 115.1,33.3 L 114.5,34.6 L 112.8,36.4 L 114.0,36.7 L 113.2,37.2 L 112.2,38.9 L 111.5,38.8 L 110.0,39.9 Z", "zl": false}, {"nome": "MANDAQUI", "path": "M 92.4,28.1 L 93.6,27.4 L 94.7,27.6 L 97.1,27.0 L 98.1,27.2 L 98.3,27.5 L 98.6,27.3 L 98.5,28.9 L 99.3,30.9 L 97.8,32.8 L 97.4,33.7 L 98.0,34.1 L 97.7,35.2 L 98.7,37.4 L 99.5,37.6 L 100.0,38.4 L 100.1,39.1 L 99.5,40.0 L 99.6,40.7 L 100.5,40.9 L 100.4,41.6 L 103.2,42.1 L 102.2,43.9 L 102.1,44.9 L 100.9,44.3 L 99.7,45.1 L 98.0,45.3 L 96.8,46.3 L 95.2,46.4 L 93.4,47.0 L 93.1,46.6 L 92.9,45.6 L 92.2,44.7 L 93.5,43.8 L 93.9,42.1 L 93.4,41.3 L 95.0,40.7 L 94.1,39.1 L 94.6,37.8 L 94.1,36.6 L 93.1,35.7 L 93.3,34.7 L 92.9,34.1 L 93.1,33.3 L 92.5,32.7 L 92.8,32.2 L 92.3,31.0 L 93.2,30.1 L 93.5,28.8 L 92.9,28.1 L 92.4,28.1 Z", "zl": false}, {"nome": "SANTANA", "path": "M 103.1,56.8 L 101.5,57.0 L 96.5,56.7 L 92.6,56.1 L 92.7,55.9 L 93.9,55.7 L 93.6,53.9 L 94.0,53.8 L 93.8,53.5 L 94.1,53.4 L 93.9,53.2 L 95.8,52.8 L 96.5,52.3 L 95.8,51.1 L 95.2,49.4 L 94.2,48.7 L 94.3,48.4 L 93.4,47.0 L 95.2,46.4 L 96.8,46.3 L 98.0,45.3 L 99.7,45.1 L 100.9,44.3 L 102.1,44.9 L 102.2,43.9 L 105.0,44.5 L 104.1,45.8 L 105.9,46.7 L 105.0,49.7 L 104.1,51.1 L 104.1,53.3 L 102.4,54.4 L 102.4,55.3 L 103.1,56.3 L 103.1,56.8 Z", "zl": false}, {"nome": "TUCURUVI", "path": "M 104.5,38.3 L 105.1,38.4 L 105.5,39.0 L 107.4,38.5 L 110.8,40.4 L 111.6,40.3 L 111.8,40.9 L 113.1,42.2 L 113.2,43.2 L 113.6,43.5 L 111.2,45.1 L 110.2,47.2 L 109.1,48.0 L 106.8,48.4 L 105.3,48.2 L 105.9,46.7 L 104.1,45.8 L 105.0,44.6 L 102.2,43.9 L 103.2,42.1 L 100.4,41.6 L 100.5,40.9 L 99.6,40.7 L 99.5,40.0 L 100.1,39.1 L 99.9,38.3 L 100.5,38.9 L 101.3,38.5 L 103.7,39.1 L 103.7,38.9 L 104.1,39.0 L 104.5,38.3 Z", "zl": false}, {"nome": "SANTO AMARO", "path": "M 75.8,104.4 L 74.7,102.9 L 73.1,101.7 L 71.4,99.5 L 71.1,97.6 L 71.6,96.3 L 75.4,91.8 L 77.8,90.6 L 78.5,89.7 L 79.0,89.8 L 81.0,91.4 L 82.4,91.5 L 83.1,92.0 L 83.6,92.9 L 85.2,94.4 L 86.0,96.4 L 87.1,97.6 L 84.9,100.4 L 83.0,99.9 L 80.9,101.4 L 77.7,102.9 L 75.8,104.4 Z", "zl": false}, {"nome": "CAMPO GRANDE", "path": "M 75.8,104.4 L 77.7,102.9 L 80.9,101.4 L 83.0,99.9 L 84.9,100.4 L 85.0,103.1 L 85.4,104.4 L 88.4,106.5 L 87.7,106.8 L 87.9,107.2 L 87.6,109.0 L 87.9,109.5 L 87.8,111.9 L 87.2,112.7 L 85.7,113.5 L 85.1,114.2 L 84.0,114.2 L 83.7,115.3 L 83.2,115.7 L 82.9,115.6 L 82.0,114.6 L 79.3,110.0 L 78.0,108.4 L 75.8,104.4 Z", "zl": false}, {"nome": "CAMPO BELO", "path": "M 87.3,97.8 L 86.0,96.4 L 85.2,94.4 L 82.7,91.7 L 85.4,87.6 L 85.9,85.9 L 86.5,86.8 L 88.6,88.2 L 89.9,88.6 L 92.3,90.1 L 93.6,92.8 L 94.5,93.1 L 93.8,93.6 L 94.1,94.8 L 93.7,94.9 L 93.3,96.1 L 92.0,96.5 L 91.2,97.1 L 90.8,96.1 L 90.1,95.6 L 88.5,97.2 L 87.3,97.8 Z", "zl": false}, {"nome": "JABAQUARA", "path": "M 91.2,97.1 L 93.3,96.1 L 93.7,94.9 L 94.1,94.8 L 93.8,93.6 L 94.5,93.0 L 94.9,93.6 L 96.3,92.8 L 99.9,92.7 L 99.7,95.8 L 100.5,95.7 L 100.5,96.6 L 101.3,99.0 L 101.0,99.5 L 99.6,99.2 L 99.4,100.6 L 98.6,100.4 L 98.8,102.7 L 99.9,104.4 L 99.1,105.1 L 99.6,106.8 L 98.7,107.6 L 97.4,106.7 L 95.8,106.3 L 95.5,106.5 L 95.1,105.7 L 94.4,105.2 L 93.4,105.2 L 91.3,103.7 L 90.8,104.1 L 90.0,103.0 L 89.8,102.2 L 88.2,100.4 L 87.3,97.8 L 88.5,97.2 L 90.1,95.6 L 90.8,96.1 L 91.2,97.1 Z", "zl": false}, {"nome": "VILA JACUI", "path": "M 147.6,44.5 L 149.4,45.1 L 150.9,45.0 L 151.4,45.3 L 152.4,48.1 L 151.9,48.8 L 151.4,50.1 L 152.5,49.5 L 152.9,50.3 L 154.0,50.2 L 154.0,51.4 L 155.2,54.1 L 155.2,55.1 L 152.9,55.3 L 151.9,55.7 L 148.2,55.9 L 147.2,57.0 L 146.2,56.9 L 145.6,56.2 L 145.0,52.9 L 146.3,52.2 L 148.2,50.3 L 148.0,49.3 L 147.4,48.7 L 147.5,47.2 L 148.1,46.9 L 147.1,45.1 L 147.4,45.2 L 147.6,44.5 Z", "zl": true}, {"nome": "SAO MIGUEL", "path": "M 151.2,45.0 L 156.2,44.0 L 156.1,44.8 L 157.2,45.3 L 157.7,46.0 L 157.7,48.0 L 159.5,48.7 L 159.9,50.8 L 158.7,53.7 L 159.4,56.1 L 159.2,56.7 L 159.2,58.5 L 158.9,58.5 L 158.7,59.2 L 158.0,58.7 L 156.9,59.1 L 155.9,58.8 L 154.7,59.0 L 155.4,58.0 L 155.2,57.4 L 155.3,54.3 L 154.0,51.5 L 154.0,50.2 L 152.9,50.3 L 152.5,49.5 L 151.4,50.1 L 151.9,48.8 L 152.4,48.1 L 151.2,45.0 Z", "zl": true}, {"nome": "JARDIM HELENA", "path": "M 156.3,44.1 L 157.1,44.1 L 157.9,43.7 L 157.5,43.1 L 157.6,42.8 L 159.1,43.5 L 158.9,43.0 L 159.4,42.9 L 159.4,42.1 L 160.2,41.6 L 162.7,42.3 L 163.2,41.7 L 163.9,42.3 L 164.1,42.1 L 163.8,41.7 L 165.0,41.0 L 166.0,41.8 L 165.3,42.5 L 166.1,42.5 L 165.9,43.1 L 166.3,43.4 L 166.7,42.9 L 167.0,43.6 L 166.6,43.8 L 167.1,44.5 L 166.5,44.6 L 166.3,45.3 L 166.6,46.1 L 167.2,45.7 L 168.0,46.4 L 169.0,46.1 L 169.8,45.0 L 170.7,44.3 L 171.6,44.9 L 172.0,44.8 L 172.4,44.0 L 172.1,43.2 L 172.3,42.4 L 173.1,42.7 L 173.3,42.5 L 173.0,42.2 L 173.6,41.9 L 174.7,43.9 L 174.8,44.7 L 171.4,46.4 L 169.5,48.5 L 166.3,48.8 L 157.6,47.9 L 157.7,46.0 L 157.2,45.3 L 156.1,44.8 L 156.3,44.1 Z", "zl": true}, {"nome": "CIDADE LIDER", "path": "M 133.5,68.6 L 134.3,68.1 L 135.1,67.1 L 136.8,66.5 L 138.9,66.9 L 140.7,68.0 L 143.1,68.5 L 144.5,68.0 L 145.0,67.0 L 146.9,67.1 L 149.4,66.6 L 149.6,66.8 L 149.1,68.4 L 148.4,69.3 L 147.9,69.4 L 146.9,70.4 L 146.1,70.5 L 145.9,72.9 L 144.5,73.4 L 143.9,73.2 L 143.1,74.3 L 142.9,75.4 L 142.2,76.6 L 141.3,77.2 L 140.3,76.3 L 138.9,76.1 L 138.0,75.5 L 137.4,74.5 L 137.1,72.9 L 133.5,68.6 Z", "zl": true}, {"nome": "PARQUE DO CARMO", "path": "M 155.0,80.8 L 151.6,81.3 L 150.6,82.5 L 150.3,82.5 L 149.8,82.1 L 150.0,81.6 L 149.7,81.5 L 149.8,81.3 L 149.3,81.6 L 148.3,80.8 L 146.1,80.6 L 143.7,78.9 L 142.3,78.7 L 141.3,77.3 L 142.2,76.6 L 142.9,75.4 L 143.1,74.3 L 143.9,73.2 L 144.5,73.4 L 145.9,72.9 L 146.1,70.5 L 146.9,70.4 L 147.9,69.4 L 148.4,69.3 L 149.5,67.2 L 149.8,67.1 L 153.0,69.0 L 154.5,69.1 L 154.6,70.4 L 154.1,73.2 L 155.7,77.6 L 155.4,78.6 L 155.5,79.8 L 155.0,80.8 Z", "zl": true}, {"nome": "JOSE BONIFACIO", "path": "M 159.6,61.5 L 161.4,63.5 L 160.4,66.0 L 161.0,68.1 L 160.2,70.5 L 161.2,71.5 L 162.4,71.6 L 161.3,74.2 L 162.2,75.3 L 162.8,75.5 L 163.0,75.3 L 163.1,75.7 L 163.5,76.0 L 163.9,78.7 L 163.7,79.5 L 162.9,80.8 L 162.3,80.6 L 159.4,81.5 L 159.1,81.2 L 158.8,81.4 L 157.4,80.9 L 157.0,81.1 L 156.2,80.4 L 155.6,80.5 L 155.5,81.0 L 155.0,80.8 L 155.5,79.8 L 155.4,78.7 L 155.7,77.5 L 154.1,73.2 L 154.6,70.4 L 154.5,69.1 L 154.8,69.0 L 154.9,68.5 L 154.7,65.7 L 156.6,64.6 L 156.5,63.6 L 157.0,62.7 L 159.6,61.5 Z", "zl": true}, {"nome": "ITAQUERA", "path": "M 158.7,59.2 L 159.6,61.5 L 157.0,62.7 L 156.5,63.6 L 156.6,64.6 L 154.7,65.7 L 154.8,69.0 L 153.0,69.0 L 150.4,67.4 L 149.5,67.2 L 149.4,66.6 L 146.9,67.1 L 145.0,67.0 L 145.6,65.3 L 146.2,64.7 L 146.4,63.6 L 145.9,62.7 L 146.4,61.2 L 145.6,56.2 L 146.2,56.9 L 147.2,57.0 L 148.2,55.9 L 151.9,55.7 L 152.9,55.3 L 155.3,55.1 L 155.2,57.4 L 155.4,58.0 L 154.7,59.0 L 155.9,58.8 L 156.9,59.1 L 158.0,58.7 L 158.7,59.2 Z", "zl": true}], "zoom": [{"nome": "CASA VERDE", "path": "M 9.8,167.4 L 15.7,177.2 L 10.2,181.5 L 6.0,182.4 L 6.0,155.1 L 9.8,167.4 Z", "cx": -24.8, "cy": 166.8, "zl": false}, {"nome": "VILA GUILHERME", "path": "M 89.4,226.1 L 70.7,214.9 L 70.7,210.7 L 65.4,202.9 L 65.1,195.1 L 79.5,186.2 L 79.2,167.2 L 86.8,155.9 L 89.1,143.9 L 101.7,145.4 L 119.0,141.6 L 123.3,144.3 L 122.0,153.2 L 125.0,155.3 L 125.2,159.0 L 134.5,163.8 L 133.6,170.1 L 127.5,174.9 L 125.3,180.2 L 130.1,189.9 L 129.1,218.3 L 126.7,223.9 L 129.1,232.4 L 124.8,238.6 L 110.8,226.8 L 89.4,226.1 Z", "cx": 103.1, "cy": 189.0, "zl": false}, {"nome": "VILA MARIA", "path": "M 225.4,202.6 L 227.2,218.4 L 219.9,226.8 L 206.9,227.5 L 191.4,234.7 L 174.1,235.2 L 139.9,244.7 L 130.8,243.2 L 124.8,238.6 L 129.2,232.3 L 126.7,223.8 L 129.1,218.3 L 130.2,191.3 L 125.4,180.2 L 127.5,174.9 L 133.6,170.1 L 134.3,164.1 L 136.8,165.1 L 145.8,161.0 L 155.4,150.8 L 174.1,151.8 L 195.5,174.6 L 211.3,162.9 L 218.1,175.4 L 218.9,183.2 L 227.9,191.1 L 225.4,202.6 Z", "cx": 172.7, "cy": 199.2, "zl": false}, {"nome": "VILA MEDEIROS", "path": "M 216.8,136.4 L 215.1,155.0 L 211.3,162.9 L 196.0,174.6 L 173.1,151.5 L 156.2,150.5 L 145.8,161.0 L 136.8,165.1 L 134.3,164.1 L 125.2,159.0 L 125.0,155.3 L 122.0,153.2 L 123.3,144.3 L 119.0,141.6 L 130.0,135.4 L 138.6,117.7 L 159.3,104.2 L 166.8,95.3 L 187.6,89.1 L 204.9,123.1 L 213.9,129.6 L 216.8,136.4 Z", "cx": 172.8, "cy": 133.7, "zl": false}, {"nome": "ARTUR ALVIM", "path": "M 431.1,252.7 L 426.9,263.9 L 430.7,274.4 L 415.8,307.8 L 404.6,311.8 L 386.7,308.8 L 371.3,299.7 L 359.9,297.5 L 362.4,288.4 L 367.7,281.6 L 372.3,279.9 L 381.8,281.4 L 362.5,251.6 L 362.5,247.2 L 380.9,259.2 L 393.5,244.7 L 390.6,238.9 L 395.3,233.6 L 399.3,234.9 L 405.2,232.1 L 412.4,234.0 L 427.3,228.4 L 431.1,252.7 Z", "cx": 400.3, "cy": 272.4, "zl": true, "faturamento": 388052.69, "itens": 1255, "clientes": 926, "bairros": [{"nome": "Artur Alvim", "exact": true, "faturamento": 388052.69}]}, {"nome": "PENHA", "path": "M 344.7,237.3 L 330.0,239.6 L 313.2,247.8 L 295.4,250.5 L 282.6,249.5 L 245.4,257.4 L 242.9,253.7 L 232.8,248.7 L 220.7,226.3 L 227.2,218.4 L 225.4,201.2 L 230.6,187.2 L 229.3,185.7 L 237.3,177.0 L 239.7,189.9 L 248.1,189.4 L 251.6,202.5 L 279.5,203.9 L 308.0,200.2 L 334.8,215.9 L 346.7,219.3 L 365.6,218.4 L 375.7,221.6 L 387.2,233.7 L 393.5,244.7 L 380.9,259.2 L 344.7,237.3 Z", "cx": 293.4, "cy": 226.8, "zl": true, "faturamento": 747351.96, "itens": 2531, "clientes": 1831, "bairros": [{"nome": "Penha", "exact": true, "faturamento": 377338.01}, {"nome": "Vila Ré", "exact": false, "faturamento": 370013.95}]}, {"nome": "CANGAIBA", "path": "M 248.1,189.4 L 239.7,189.9 L 237.3,177.0 L 242.8,182.4 L 249.9,180.8 L 248.5,176.6 L 252.0,169.9 L 247.7,165.1 L 247.9,160.8 L 261.9,149.3 L 263.6,145.5 L 274.0,139.2 L 272.1,134.4 L 273.5,129.0 L 281.6,133.2 L 284.5,131.2 L 285.1,120.1 L 287.0,119.9 L 289.9,125.6 L 302.0,113.6 L 320.1,103.5 L 328.1,93.0 L 337.1,90.6 L 339.3,87.6 L 345.2,88.6 L 345.7,93.1 L 339.1,97.2 L 342.7,98.1 L 348.0,105.2 L 365.7,101.8 L 363.7,106.1 L 375.0,121.4 L 369.9,124.5 L 356.7,125.5 L 352.0,132.6 L 369.3,141.1 L 371.2,153.3 L 380.3,163.8 L 379.2,182.1 L 365.5,184.3 L 362.4,187.8 L 355.8,186.4 L 341.4,189.7 L 313.7,202.3 L 307.0,200.2 L 279.5,203.9 L 251.6,202.5 L 248.1,189.4 Z", "cx": 314.6, "cy": 155.8, "zl": true, "faturamento": 357108.65, "itens": 1250, "clientes": 903, "bairros": [{"nome": "Cangaíba", "exact": true, "faturamento": 357108.65}]}, {"nome": "VILA MATILDE", "path": "M 282.6,249.5 L 295.4,250.5 L 313.2,247.8 L 330.0,239.6 L 345.6,237.4 L 362.5,247.2 L 362.5,251.6 L 381.8,281.4 L 369.1,280.7 L 362.4,288.4 L 359.9,297.5 L 351.1,295.8 L 337.7,300.0 L 330.0,309.6 L 323.2,312.4 L 318.9,305.9 L 306.3,298.7 L 292.4,283.9 L 276.1,274.6 L 268.2,274.3 L 252.9,267.6 L 245.8,258.7 L 282.6,249.5 Z", "cx": 321.4, "cy": 270.6, "zl": true, "faturamento": 797698.01, "itens": 2546, "clientes": 1816, "bairros": [{"nome": "Vila Matilde", "exact": true, "faturamento": 388277.64}, {"nome": "Vila Esperança", "exact": false, "faturamento": 409420.37}]}, {"nome": "PONTE RASA", "path": "M 341.4,189.7 L 355.8,186.4 L 362.4,187.8 L 365.5,184.3 L 380.4,181.2 L 388.2,184.2 L 419.8,182.3 L 427.3,228.4 L 412.4,234.0 L 405.2,232.1 L 399.3,234.9 L 395.3,233.6 L 390.6,238.9 L 375.7,221.6 L 365.6,218.4 L 346.7,219.3 L 334.8,215.9 L 313.3,202.3 L 341.4,189.7 Z", "cx": 381.0, "cy": 206.2, "zl": true, "faturamento": 415301.77, "itens": 1342, "clientes": 947, "bairros": [{"nome": "Ponte Rasa", "exact": true, "faturamento": 415301.77}]}, {"nome": "ERMELINO MATARAZZO", "path": "M 388.2,184.2 L 379.2,182.1 L 380.3,163.8 L 371.2,153.3 L 369.3,141.1 L 352.0,132.6 L 356.7,125.5 L 369.9,124.5 L 375.0,121.4 L 363.7,106.1 L 365.7,101.8 L 380.6,99.0 L 393.9,103.5 L 415.2,101.6 L 441.2,112.7 L 439.6,118.4 L 436.7,117.9 L 445.0,132.3 L 440.5,135.3 L 439.1,147.3 L 444.3,152.6 L 445.7,161.1 L 430.1,177.0 L 419.8,182.3 L 388.2,184.2 Z", "cx": 403.8, "cy": 140.6, "zl": true, "faturamento": 373015.65, "itens": 1240, "clientes": 899, "bairros": [{"nome": "Ermelino Matarazzo", "exact": true, "faturamento": 373015.65}]}, {"nome": "VILA CURUCA", "path": "M 599.4,148.4 L 595.8,161.6 L 596.5,170.0 L 604.2,191.5 L 609.7,196.2 L 607.6,206.7 L 615.2,216.1 L 620.4,232.2 L 619.4,235.8 L 618.2,234.3 L 597.7,242.6 L 581.3,230.6 L 567.6,227.7 L 565.1,218.8 L 559.2,222.0 L 548.3,216.6 L 540.4,217.1 L 537.4,229.3 L 537.3,214.1 L 539.4,209.2 L 533.1,189.3 L 543.1,167.9 L 543.3,158.7 L 539.3,146.8 L 524.3,140.7 L 599.4,148.4 Z", "cx": 574.2, "cy": 190.9, "zl": true, "faturamento": 394826.69, "itens": 1337, "clientes": 950, "bairros": [{"nome": "Vila Curuçá", "exact": true, "faturamento": 394826.69}]}, {"nome": "ITAIM PAULISTA", "path": "M 687.6,150.4 L 689.1,157.2 L 691.7,160.4 L 694.4,159.8 L 693.7,163.3 L 699.7,174.6 L 696.8,196.2 L 679.7,194.5 L 674.7,199.0 L 678.2,201.2 L 676.0,201.8 L 676.4,205.9 L 661.6,208.7 L 652.6,220.5 L 645.2,218.1 L 646.0,221.0 L 639.4,219.6 L 635.1,222.6 L 624.4,222.7 L 621.8,224.4 L 622.7,230.2 L 620.4,232.2 L 615.1,215.9 L 607.6,206.7 L 609.7,196.2 L 604.2,191.5 L 596.5,170.0 L 595.8,161.6 L 599.4,148.4 L 622.8,146.1 L 639.3,128.9 L 666.8,114.8 L 687.6,150.4 Z", "cx": 647.0, "cy": 172.9, "zl": true, "faturamento": 368104.85, "itens": 1256, "clientes": 907, "bairros": [{"nome": "Itaim Paulista", "exact": true, "faturamento": 368104.85}]}, {"nome": "GUAIANASES", "path": "M 554.2,337.0 L 546.2,329.0 L 552.6,308.9 L 547.8,291.1 L 556.0,270.8 L 611.1,289.5 L 630.1,305.2 L 631.6,318.6 L 635.2,325.7 L 654.1,334.5 L 664.0,333.0 L 662.4,339.8 L 656.5,344.6 L 657.4,348.5 L 653.5,350.7 L 653.8,354.9 L 644.1,358.3 L 636.4,355.6 L 630.6,359.0 L 611.9,347.5 L 601.3,337.0 L 590.6,332.7 L 585.4,332.1 L 577.2,336.0 L 567.8,332.6 L 564.4,337.8 L 554.2,337.0 Z", "cx": 597.0, "cy": 316.3, "zl": true, "faturamento": 778114.47, "itens": 2561, "clientes": 1842, "bairros": [{"nome": "Guaianases", "exact": true, "faturamento": 373498.44}, {"nome": "Jardim Santa Adélia", "exact": false, "faturamento": 404616.03}]}, {"nome": "LAJEADO", "path": "M 609.5,288.7 L 554.8,270.3 L 541.2,256.0 L 533.0,234.9 L 535.3,229.3 L 538.0,228.8 L 540.4,217.1 L 548.3,216.6 L 559.2,222.0 L 565.1,218.8 L 567.6,227.7 L 581.3,230.6 L 597.7,242.6 L 618.2,234.3 L 619.4,235.9 L 622.7,230.2 L 621.8,224.4 L 624.7,222.6 L 635.1,222.6 L 639.4,219.6 L 646.0,221.0 L 647.5,225.8 L 652.3,227.6 L 634.0,245.4 L 626.8,244.0 L 624.1,247.4 L 628.3,255.4 L 629.7,267.9 L 641.3,281.7 L 643.3,290.8 L 633.0,297.6 L 625.4,296.5 L 624.7,301.7 L 609.5,288.7 Z", "cx": 592.0, "cy": 254.8, "zl": true, "faturamento": 386105.11, "itens": 1276, "clientes": 930, "bairros": [{"nome": "Lajeado", "exact": true, "faturamento": 386105.11}]}, {"nome": "REPUBLICA", "path": "M 17.5,258.3 L 35.3,261.0 L 33.5,275.7 L 21.5,296.2 L 26.3,307.0 L 23.8,316.0 L 11.2,313.8 L 6.0,309.9 L 6.0,267.2 L 17.5,258.3 Z", "cx": 15.8, "cy": 285.0, "zl": false}, {"nome": "SANTA CECILIA", "path": "M 10.1,243.3 L 20.3,258.4 L 17.4,258.3 L 6.0,267.2 L 6.0,242.7 L 10.1,243.3 Z", "cx": -13.4, "cy": 250.1, "zl": false}, {"nome": "SE", "path": "M 52.4,265.8 L 48.3,275.6 L 52.5,284.9 L 51.8,292.0 L 55.7,301.3 L 55.4,310.7 L 50.9,311.5 L 47.0,316.4 L 23.8,316.0 L 26.3,307.0 L 21.5,296.2 L 33.5,275.7 L 35.3,261.0 L 52.4,265.8 Z", "cx": 39.7, "cy": 292.7, "zl": false}, {"nome": "BELA VISTA", "path": "M 6.0,354.0 L 6.0,309.6 L 6.9,311.5 L 18.5,316.3 L 23.8,316.0 L 17.8,330.4 L 15.3,362.0 L 6.0,354.0 Z", "cx": -0.1, "cy": 328.1, "zl": false}, {"nome": "BOM RETIRO", "path": "M 20.3,258.4 L 10.1,243.3 L 6.0,242.7 L 6.0,211.5 L 54.6,216.3 L 53.6,248.6 L 55.9,256.8 L 52.4,265.8 L 20.3,258.4 Z", "cx": 25.9, "cy": 234.2, "zl": false}, {"nome": "CAMBUCI", "path": "M 69.7,375.3 L 54.2,375.5 L 61.0,340.3 L 58.4,331.2 L 54.9,330.7 L 56.8,324.0 L 52.3,321.8 L 51.0,311.6 L 55.4,310.7 L 54.5,308.1 L 92.2,311.7 L 107.8,345.7 L 97.8,348.9 L 94.9,345.8 L 87.6,349.1 L 85.4,357.2 L 72.0,372.6 L 72.9,377.7 L 69.7,375.3 Z", "cx": 75.5, "cy": 338.1, "zl": false}, {"nome": "LIBERDADE", "path": "M 17.8,330.4 L 23.8,316.0 L 46.7,316.4 L 51.0,311.5 L 52.3,321.8 L 56.8,324.1 L 54.9,330.7 L 58.4,331.2 L 61.0,340.3 L 54.3,375.4 L 37.0,376.4 L 32.5,367.9 L 34.0,366.8 L 15.3,362.0 L 17.8,330.4 Z", "cx": 38.5, "cy": 344.6, "zl": false}, {"nome": "MOOCA", "path": "M 143.5,339.8 L 152.7,348.9 L 163.1,351.6 L 163.5,361.3 L 155.1,365.1 L 148.4,380.6 L 140.9,382.3 L 142.1,385.4 L 124.7,384.3 L 95.4,317.2 L 80.3,292.7 L 132.9,281.7 L 146.4,299.3 L 157.8,309.8 L 143.5,339.8 Z", "cx": 126.2, "cy": 329.3, "zl": true, "faturamento": 374151.4, "itens": 1238, "clientes": 916, "bairros": [{"nome": "Mooca", "exact": true, "faturamento": 374151.4}]}, {"nome": "PARI", "path": "M 89.4,226.1 L 99.9,226.3 L 103.3,237.0 L 86.6,254.9 L 84.5,252.9 L 77.9,260.1 L 55.9,256.8 L 53.6,248.6 L 54.6,216.3 L 70.7,214.9 L 89.4,226.1 Z", "cx": 74.3, "cy": 237.5, "zl": false}, {"nome": "TATUAPE", "path": "M 231.2,315.8 L 212.0,308.1 L 199.3,306.8 L 194.5,308.8 L 189.0,304.9 L 180.2,306.1 L 174.3,304.1 L 169.2,297.6 L 154.6,240.5 L 175.8,234.9 L 191.4,234.7 L 205.8,227.7 L 220.7,226.3 L 232.8,248.7 L 243.1,253.8 L 245.8,258.7 L 221.3,264.3 L 232.0,306.4 L 231.2,315.8 Z", "cx": 197.8, "cy": 268.4, "zl": true, "faturamento": 758990.56, "itens": 2550, "clientes": 1829, "bairros": [{"nome": "Tatuapé", "exact": true, "faturamento": 390213.02}, {"nome": "Anália Franco", "exact": false, "faturamento": 368777.54}]}, {"nome": "AGUA RASA", "path": "M 222.1,382.5 L 198.8,383.2 L 175.1,373.8 L 172.7,369.4 L 168.9,369.1 L 169.2,365.5 L 162.5,359.8 L 163.4,351.8 L 152.7,348.9 L 145.4,342.0 L 143.7,339.4 L 157.8,309.8 L 166.4,301.1 L 165.3,299.2 L 170.6,297.0 L 175.6,305.0 L 192.7,306.8 L 194.5,308.8 L 192.6,317.7 L 203.3,330.5 L 225.3,343.0 L 231.8,349.3 L 223.8,367.9 L 222.1,382.5 Z", "cx": 187.2, "cy": 344.6, "zl": true, "faturamento": 374989.68, "itens": 1232, "clientes": 908, "bairros": [{"nome": "Água Rasa", "exact": true, "faturamento": 374989.68}]}, {"nome": "BELEM", "path": "M 137.6,244.8 L 154.6,240.5 L 169.2,297.6 L 165.3,299.2 L 166.4,301.2 L 158.0,309.8 L 146.4,299.3 L 132.9,281.7 L 106.6,287.9 L 100.0,278.8 L 96.2,264.1 L 86.6,254.9 L 103.3,237.0 L 99.9,226.3 L 110.8,226.8 L 124.8,238.6 L 137.6,244.8 Z", "cx": 130.2, "cy": 265.6, "zl": true, "faturamento": 353077.37, "itens": 1273, "clientes": 920, "bairros": [{"nome": "Belém", "exact": true, "faturamento": 353077.37}]}, {"nome": "BRAS", "path": "M 55.9,256.8 L 77.9,260.1 L 84.5,252.9 L 96.1,264.0 L 100.0,278.8 L 106.6,287.9 L 80.3,292.7 L 92.2,311.7 L 55.0,308.1 L 52.5,284.9 L 48.3,275.6 L 55.9,256.8 Z", "cx": 74.1, "cy": 282.1, "zl": false}, {"nome": "CARRAO", "path": "M 288.0,335.7 L 277.4,329.7 L 272.2,332.2 L 264.4,330.5 L 263.6,326.8 L 257.9,328.9 L 252.6,312.8 L 243.3,315.1 L 240.3,311.3 L 234.7,316.3 L 231.6,313.6 L 232.0,306.4 L 221.4,264.2 L 247.4,258.9 L 252.5,267.4 L 268.1,274.3 L 278.4,275.6 L 292.4,283.9 L 306.3,298.7 L 320.6,307.6 L 323.6,313.1 L 312.2,321.9 L 308.6,335.5 L 299.7,343.3 L 294.5,352.0 L 291.0,354.4 L 289.5,351.5 L 287.3,352.6 L 284.5,343.3 L 288.0,335.7 Z", "cx": 270.3, "cy": 302.1, "zl": true, "faturamento": 740578.86, "itens": 2543, "clientes": 1817, "bairros": [{"nome": "Vila Carrão", "exact": true, "faturamento": 373273.75}, {"nome": "Carrão", "exact": true, "faturamento": 367305.11}]}, {"nome": "VILA FORMOSA", "path": "M 286.8,389.1 L 279.7,391.0 L 265.1,379.0 L 223.8,367.9 L 231.8,349.3 L 225.3,343.0 L 203.3,330.5 L 192.6,317.7 L 194.5,308.8 L 199.3,306.8 L 212.0,308.1 L 218.9,312.6 L 231.2,315.8 L 231.5,313.5 L 234.7,316.3 L 240.3,311.3 L 243.3,315.1 L 252.6,312.8 L 257.9,328.9 L 263.6,326.8 L 264.4,330.5 L 272.2,332.2 L 277.4,329.7 L 288.0,335.7 L 284.5,343.4 L 287.3,352.6 L 289.5,351.5 L 291.0,354.4 L 283.3,361.7 L 303.9,373.9 L 295.8,392.0 L 286.8,389.1 Z", "cx": 251.3, "cy": 347.4, "zl": true, "faturamento": 388728.49, "itens": 1313, "clientes": 935, "bairros": [{"nome": "Vila Formosa", "exact": true, "faturamento": 388728.49}]}, {"nome": "ARICANDUVA", "path": "M 303.9,373.9 L 283.3,361.7 L 307.9,336.5 L 313.2,323.8 L 312.2,321.9 L 323.6,313.1 L 354.0,348.5 L 356.1,362.0 L 361.0,369.9 L 361.0,380.3 L 348.4,407.2 L 340.7,405.0 L 332.6,398.5 L 323.8,399.3 L 313.3,392.7 L 298.6,394.1 L 295.8,392.0 L 303.9,373.9 Z", "cx": 326.7, "cy": 363.8, "zl": true, "faturamento": 406603.5, "itens": 1292, "clientes": 942, "bairros": [{"nome": "Aricanduva", "exact": true, "faturamento": 406603.5}]}, {"nome": "SAO MATEUS", "path": "M 405.3,499.0 L 406.1,481.1 L 400.2,463.0 L 404.3,463.0 L 400.7,453.7 L 382.4,456.4 L 368.7,462.2 L 374.1,446.8 L 373.1,442.3 L 377.2,421.8 L 364.0,426.0 L 348.5,417.0 L 348.5,406.2 L 361.0,380.3 L 361.0,369.9 L 367.9,375.2 L 381.2,377.7 L 386.9,383.8 L 390.3,383.8 L 388.4,385.4 L 396.4,396.7 L 408.8,398.9 L 428.3,412.7 L 447.0,414.7 L 455.2,420.8 L 459.6,418.1 L 460.6,430.3 L 466.2,432.2 L 476.0,453.4 L 474.2,456.2 L 477.0,463.2 L 472.3,472.9 L 458.1,480.3 L 449.8,481.8 L 441.7,474.2 L 426.1,469.8 L 418.8,492.6 L 412.0,499.4 L 405.3,499.0 Z", "cx": 412.1, "cy": 434.7, "zl": true, "faturamento": 376109.21, "itens": 1306, "clientes": 944, "bairros": [{"nome": "São Mateus", "exact": true, "faturamento": 376109.21}]}, {"nome": "SAO RAFAEL", "path": "M 534.8,536.0 L 535.0,545.5 L 514.0,547.5 L 506.3,553.1 L 497.9,553.4 L 483.2,549.3 L 478.6,544.9 L 469.7,547.9 L 453.5,538.6 L 434.0,539.4 L 426.0,525.1 L 426.2,517.7 L 423.4,514.7 L 421.6,504.6 L 412.0,499.4 L 418.8,492.6 L 426.1,469.8 L 441.7,474.2 L 449.8,481.8 L 458.5,480.1 L 472.3,472.9 L 478.0,462.0 L 488.2,467.5 L 499.1,479.4 L 509.7,480.2 L 527.9,494.8 L 534.4,497.4 L 542.7,510.6 L 539.6,516.6 L 538.6,532.9 L 534.8,536.0 Z", "cx": 479.5, "cy": 510.8, "zl": true, "faturamento": 342445.78, "itens": 1196, "clientes": 882, "bairros": [{"nome": "São Rafael", "exact": true, "faturamento": 342445.78}]}, {"nome": "IGUATEMI", "path": "M 466.3,428.3 L 474.4,418.6 L 501.9,414.5 L 506.6,415.8 L 507.1,412.3 L 512.0,410.8 L 518.8,416.7 L 522.8,415.5 L 534.5,419.6 L 536.6,417.8 L 539.2,420.2 L 563.0,412.7 L 566.8,413.5 L 572.8,420.8 L 572.9,425.4 L 574.9,425.7 L 582.4,441.0 L 598.9,447.5 L 602.4,453.2 L 617.3,465.9 L 620.4,472.9 L 619.1,483.4 L 605.3,499.0 L 600.3,496.4 L 596.7,497.6 L 592.8,507.5 L 597.0,514.2 L 596.4,520.9 L 579.0,532.1 L 575.2,542.8 L 562.3,545.7 L 560.9,552.3 L 555.7,556.1 L 552.7,552.2 L 552.0,542.5 L 538.6,532.9 L 539.6,516.6 L 542.7,510.6 L 536.1,499.6 L 509.7,480.2 L 499.1,479.4 L 488.2,467.5 L 477.1,461.9 L 474.2,456.2 L 476.0,453.4 L 466.2,432.3 L 460.7,430.4 L 460.3,426.9 L 466.3,428.3 Z", "cx": 547.1, "cy": 468.9, "zl": true, "faturamento": 383404.46, "itens": 1285, "clientes": 932, "bairros": [{"nome": "Iguatemi", "exact": true, "faturamento": 383404.46}]}, {"nome": "VILA PRUDENTE", "path": "M 231.1,462.9 L 223.4,466.9 L 179.8,437.1 L 169.6,433.0 L 168.6,446.9 L 131.6,399.0 L 124.7,384.3 L 142.1,385.4 L 140.9,382.3 L 148.4,380.6 L 155.1,365.1 L 163.5,361.3 L 175.1,373.8 L 198.8,383.2 L 209.0,383.9 L 209.2,387.2 L 201.9,388.0 L 206.9,402.6 L 219.3,417.5 L 238.7,428.9 L 238.3,434.5 L 240.3,435.7 L 236.3,442.6 L 238.4,452.4 L 231.1,462.9 Z", "cx": 184.9, "cy": 414.0, "zl": true, "faturamento": 760775.34, "itens": 2522, "clientes": 1799, "bairros": [{"nome": "Vila Prudente", "exact": true, "faturamento": 399913.69}, {"nome": "Vila Sílvia", "exact": false, "faturamento": 360861.65}]}, {"nome": "SAO LUCAS", "path": "M 222.1,382.5 L 223.8,367.9 L 265.0,378.9 L 276.1,386.5 L 285.2,401.8 L 275.3,424.9 L 295.1,433.9 L 301.0,438.2 L 298.9,442.9 L 307.5,446.0 L 311.2,451.4 L 303.7,464.0 L 308.9,471.7 L 280.3,473.4 L 254.2,455.8 L 249.9,449.7 L 237.2,451.6 L 236.3,442.6 L 240.3,435.7 L 238.3,434.5 L 238.7,428.9 L 219.3,417.5 L 206.9,402.6 L 201.9,388.0 L 209.2,387.2 L 209.0,383.9 L 222.1,382.5 Z", "cx": 257.5, "cy": 420.1, "zl": true, "faturamento": 775952.41, "itens": 2607, "clientes": 1855, "bairros": [{"nome": "São Lucas", "exact": true, "faturamento": 371473.41}, {"nome": "Vila Ema", "exact": false, "faturamento": 404479.0}]}, {"nome": "CIDADE TIRADENTES", "path": "M 660.6,363.7 L 667.3,365.8 L 665.0,371.4 L 654.0,374.5 L 653.4,378.2 L 663.0,390.5 L 664.2,396.0 L 669.7,400.8 L 669.9,407.0 L 662.5,403.2 L 657.8,409.3 L 652.8,424.3 L 655.6,431.4 L 652.5,435.6 L 644.0,436.7 L 633.1,442.4 L 630.3,439.7 L 624.8,440.0 L 614.0,451.2 L 616.0,455.3 L 622.6,458.6 L 625.5,465.8 L 624.6,473.9 L 619.6,477.0 L 620.4,472.7 L 615.8,464.1 L 602.4,453.2 L 598.9,447.5 L 582.4,441.0 L 574.9,425.7 L 572.9,425.4 L 573.8,422.9 L 568.4,414.6 L 576.3,398.8 L 573.7,377.1 L 569.3,368.7 L 567.5,370.4 L 562.4,368.4 L 554.7,358.4 L 567.5,332.8 L 577.2,336.0 L 586.1,332.0 L 599.2,335.7 L 609.7,345.8 L 629.5,358.8 L 636.4,355.6 L 643.6,358.2 L 653.8,354.9 L 660.6,363.7 Z", "cx": 611.2, "cy": 393.4, "zl": false}, {"nome": "SAPOPEMBA", "path": "M 275.3,424.9 L 285.2,401.9 L 279.8,390.9 L 287.4,389.2 L 298.6,394.1 L 313.2,392.7 L 324.0,399.3 L 332.6,398.5 L 340.7,405.0 L 348.5,407.3 L 348.5,417.0 L 359.3,424.0 L 368.3,426.2 L 377.2,421.8 L 373.1,442.3 L 374.1,446.8 L 368.7,462.2 L 382.4,456.4 L 400.7,453.7 L 404.3,463.0 L 400.2,463.0 L 406.1,481.1 L 405.3,499.0 L 398.5,496.1 L 390.5,501.0 L 384.0,500.1 L 382.2,503.0 L 365.3,498.7 L 358.5,503.1 L 349.2,504.3 L 336.9,493.9 L 332.3,485.4 L 322.1,482.2 L 319.9,477.9 L 308.9,471.7 L 303.7,463.9 L 311.2,451.4 L 306.6,445.1 L 298.9,442.9 L 301.0,438.2 L 275.3,424.9 Z", "cx": 341.6, "cy": 449.4, "zl": true, "faturamento": 361800.83, "itens": 1250, "clientes": 903, "bairros": [{"nome": "Sapopemba", "exact": true, "faturamento": 361800.83}]}, {"nome": "SACOMA", "path": "M 159.1,503.9 L 163.6,513.2 L 161.4,521.9 L 154.7,529.1 L 158.7,545.6 L 155.7,556.5 L 126.3,577.1 L 119.2,577.7 L 109.4,585.5 L 100.7,586.7 L 81.4,596.9 L 76.8,591.2 L 83.4,582.4 L 81.6,573.5 L 86.5,550.8 L 83.2,543.8 L 88.5,541.4 L 95.3,523.7 L 87.2,496.1 L 105.1,451.0 L 121.2,439.2 L 143.4,460.8 L 165.5,466.9 L 159.1,503.9 Z", "cx": 122.1, "cy": 517.4, "zl": false}, {"nome": "CURSINO", "path": "M 48.7,459.5 L 68.0,414.2 L 68.4,418.5 L 78.1,426.5 L 83.4,456.5 L 96.1,460.4 L 99.3,467.1 L 87.2,496.1 L 95.0,525.7 L 90.6,532.2 L 88.5,541.4 L 83.2,543.6 L 86.5,550.8 L 81.6,573.5 L 83.4,582.6 L 78.7,590.3 L 72.6,590.5 L 64.8,595.7 L 62.7,601.7 L 51.8,600.3 L 51.0,612.8 L 41.5,612.8 L 44.1,610.6 L 35.1,596.5 L 33.6,579.7 L 33.8,577.3 L 40.8,578.6 L 42.2,567.2 L 53.8,569.4 L 56.3,565.8 L 49.5,545.3 L 49.7,538.3 L 42.7,539.2 L 44.2,513.2 L 49.9,481.6 L 48.7,459.5 Z", "cx": 66.1, "cy": 519.2, "zl": false}, {"nome": "IPIRANGA", "path": "M 72.9,377.7 L 72.1,372.5 L 85.4,357.2 L 87.8,349.0 L 94.9,345.8 L 97.8,348.9 L 107.8,345.7 L 130.2,396.6 L 168.6,446.9 L 165.5,466.9 L 143.4,460.8 L 121.2,439.2 L 105.7,450.2 L 99.3,467.1 L 96.1,460.4 L 83.6,456.8 L 78.0,426.3 L 68.8,418.9 L 66.9,414.1 L 69.2,401.9 L 74.1,392.2 L 82.7,385.5 L 72.9,377.7 Z", "cx": 110.6, "cy": 412.0, "zl": false}, {"nome": "SAUDE", "path": "M 11.0,433.6 L 59.1,433.8 L 48.5,460.4 L 50.9,477.1 L 44.1,513.6 L 14.6,513.9 L 6.0,518.7 L 6.0,432.9 L 11.0,433.6 Z", "cx": 15.5, "cy": 473.5, "zl": false}, {"nome": "VILA MARIANA", "path": "M 6.0,432.9 L 6.0,355.1 L 14.0,361.4 L 34.0,366.8 L 32.5,367.9 L 37.0,376.4 L 69.8,375.3 L 82.7,385.5 L 74.5,391.6 L 70.1,399.8 L 65.6,420.3 L 59.1,433.8 L 11.0,433.6 L 6.0,432.9 Z", "cx": 28.8, "cy": 397.8, "zl": false}, {"nome": "JACANA", "path": "M 204.9,123.1 L 187.6,89.1 L 169.0,93.6 L 158.5,104.7 L 155.2,101.8 L 154.5,93.5 L 143.1,83.0 L 141.6,77.9 L 136.9,79.3 L 128.6,74.2 L 140.4,65.1 L 146.2,66.3 L 154.8,52.5 L 162.0,48.0 L 151.5,45.7 L 151.9,43.4 L 165.6,30.9 L 167.2,27.2 L 196.7,27.2 L 195.7,32.9 L 191.0,38.7 L 190.5,51.8 L 203.0,78.7 L 212.5,90.5 L 214.8,102.5 L 213.9,129.6 L 204.9,123.1 Z", "cx": 179.8, "cy": 56.4, "zl": false}, {"nome": "TREMEMBE", "path": "M 106.6,62.8 L 91.1,67.1 L 85.0,60.6 L 82.2,61.0 L 78.9,66.7 L 76.2,66.1 L 76.3,68.3 L 56.3,63.3 L 49.3,66.2 L 43.0,60.7 L 41.2,55.4 L 34.5,53.8 L 26.3,35.6 L 28.2,27.2 L 167.2,27.2 L 165.6,30.9 L 151.3,45.6 L 162.0,48.0 L 154.8,52.5 L 146.2,66.3 L 140.4,65.1 L 128.6,74.2 L 106.6,62.8 Z", "cx": 143.6, "cy": -60.0, "zl": false}, {"nome": "MANDAQUI", "path": "M 26.3,35.6 L 34.5,53.8 L 41.2,55.4 L 44.8,62.5 L 45.7,67.7 L 41.2,75.1 L 42.2,81.4 L 49.4,83.0 L 48.5,88.4 L 71.7,92.6 L 63.3,107.8 L 62.5,116.1 L 52.7,110.9 L 42.8,117.4 L 28.8,119.3 L 18.2,127.9 L 6.0,128.9 L 6.0,27.2 L 28.2,27.2 L 26.3,35.6 Z", "cx": 16.4, "cy": 54.4, "zl": false}, {"nome": "SANTANA", "path": "M 57.4,216.5 L 15.8,214.0 L 6.0,212.6 L 6.0,182.4 L 10.2,181.5 L 15.7,177.2 L 9.8,167.4 L 6.0,155.1 L 6.0,128.9 L 18.2,127.9 L 28.8,119.3 L 42.8,117.4 L 52.7,110.9 L 62.5,116.1 L 63.3,107.9 L 86.9,113.1 L 79.1,123.2 L 94.1,131.4 L 86.8,155.9 L 79.2,167.2 L 79.5,186.2 L 65.1,195.1 L 65.4,202.9 L 70.7,210.7 L 70.7,214.9 L 57.4,216.5 Z", "cx": 42.3, "cy": 164.0, "zl": false}, {"nome": "TUCURUVI", "path": "M 87.4,61.7 L 91.1,67.1 L 106.6,62.8 L 135.0,78.6 L 141.6,77.9 L 143.1,83.0 L 154.5,93.5 L 155.2,101.8 L 158.5,104.7 L 138.6,117.7 L 130.0,135.4 L 121.2,141.4 L 101.7,145.4 L 89.1,143.9 L 94.1,131.4 L 79.1,123.2 L 87.1,113.4 L 63.3,107.9 L 71.7,92.6 L 48.5,88.4 L 49.4,83.0 L 42.2,81.4 L 41.2,75.2 L 45.7,67.7 L 44.5,61.6 L 49.3,66.2 L 56.3,63.3 L 76.3,68.3 L 76.2,66.1 L 78.9,66.7 L 82.2,61.0 L 87.4,61.7 Z", "cx": 102.5, "cy": 98.5, "zl": false}, {"nome": "JABAQUARA", "path": "M 14.6,513.9 L 44.1,513.6 L 42.7,539.2 L 49.7,538.3 L 49.5,545.3 L 56.3,565.8 L 53.8,569.4 L 42.2,567.2 L 40.5,578.9 L 33.8,577.3 L 35.1,596.5 L 44.1,610.6 L 41.5,612.8 L 6.0,612.8 L 6.0,518.7 L 14.6,513.9 Z", "cx": 3.9, "cy": 571.0, "zl": false}, {"nome": "VILA JACUI", "path": "M 456.0,117.5 L 468.7,116.5 L 472.4,119.8 L 480.9,143.0 L 476.4,148.4 L 472.6,159.5 L 481.4,154.4 L 484.7,160.6 L 494.2,160.0 L 494.0,170.3 L 504.6,192.9 L 504.6,200.8 L 485.0,202.4 L 476.4,205.8 L 445.6,207.8 L 437.3,216.9 L 429.0,215.6 L 424.3,210.0 L 419.8,182.3 L 430.1,177.0 L 445.7,161.1 L 444.3,152.6 L 439.1,147.3 L 440.5,135.3 L 445.0,132.3 L 436.7,117.9 L 439.6,118.4 L 441.2,112.7 L 456.0,117.5 Z", "cx": 460.4, "cy": 171.0, "zl": true, "faturamento": 374732.63, "itens": 1270, "clientes": 911, "bairros": [{"nome": "Vila Jacuí", "exact": true, "faturamento": 374732.63}]}, {"nome": "SAO MIGUEL", "path": "M 512.5,108.7 L 511.7,115.6 L 520.4,119.4 L 525.2,125.5 L 524.7,141.6 L 539.8,147.5 L 543.5,165.4 L 533.1,189.3 L 539.4,209.2 L 537.3,214.1 L 537.4,229.3 L 535.3,229.3 L 533.0,234.9 L 527.8,230.9 L 518.0,234.0 L 509.9,231.8 L 500.3,233.3 L 505.9,225.3 L 503.9,219.7 L 505.0,194.5 L 494.1,170.5 L 494.2,160.0 L 484.7,160.6 L 481.4,154.4 L 472.6,159.5 L 476.4,148.4 L 480.9,143.0 L 470.5,117.3 L 512.5,108.7 Z", "cx": 511.6, "cy": 166.8, "zl": true, "faturamento": 754439.37, "itens": 2599, "clientes": 1862, "bairros": [{"nome": "São Miguel Paulista", "exact": true, "faturamento": 395785.08}, {"nome": "Jardim Nordeste", "exact": false, "faturamento": 358654.29}]}, {"nome": "JARDIM HELENA", "path": "M 519.9,109.5 L 526.5,105.9 L 523.0,101.5 L 524.0,98.3 L 536.3,104.5 L 534.6,100.5 L 539.0,99.7 L 538.9,92.5 L 545.9,88.3 L 566.2,94.8 L 571.1,89.5 L 576.3,94.7 L 578.4,92.7 L 575.7,89.6 L 586.1,83.9 L 594.3,90.0 L 588.1,96.3 L 595.0,96.2 L 592.9,101.4 L 596.3,103.8 L 599.7,99.8 L 602.3,105.3 L 599.0,107.3 L 603.2,113.0 L 598.1,113.6 L 596.8,119.5 L 598.7,126.3 L 603.8,123.0 L 610.3,128.7 L 618.7,126.1 L 625.4,116.9 L 633.3,111.4 L 640.7,116.2 L 643.9,115.0 L 647.3,109.0 L 645.1,102.3 L 646.2,95.5 L 653.3,97.9 L 654.9,95.9 L 652.1,93.8 L 656.9,90.9 L 666.3,107.4 L 666.8,114.8 L 639.3,128.9 L 622.8,146.1 L 596.5,148.6 L 524.3,140.7 L 525.2,125.5 L 520.4,119.4 L 511.7,115.6 L 513.4,109.6 L 519.9,109.5 Z", "cx": 581.0, "cy": 119.9, "zl": true, "faturamento": 392444.92, "itens": 1256, "clientes": 924, "bairros": [{"nome": "Jardim Helena", "exact": true, "faturamento": 392444.92}]}, {"nome": "CIDADE LIDER", "path": "M 330.4,309.2 L 337.1,300.3 L 351.1,295.8 L 368.9,298.8 L 383.2,307.7 L 403.8,311.8 L 415.4,308.2 L 419.0,299.9 L 435.1,300.4 L 455.6,296.0 L 457.6,298.4 L 453.2,311.4 L 448.0,318.8 L 443.2,320.0 L 435.3,327.8 L 428.6,328.6 L 427.0,348.8 L 415.2,353.2 L 410.1,350.9 L 403.5,360.5 L 402.3,369.7 L 396.2,379.7 L 388.9,384.3 L 380.4,377.3 L 368.7,375.5 L 361.4,370.4 L 356.1,362.0 L 354.0,348.5 L 323.6,313.1 L 330.4,309.2 Z", "cx": 386.9, "cy": 331.6, "zl": true, "faturamento": 787336.56, "itens": 2560, "clientes": 1826, "bairros": [{"nome": "Cidade Líder", "exact": true, "faturamento": 369827.44}, {"nome": "Jardim Popular", "exact": false, "faturamento": 417509.12}]}, {"nome": "PARQUE DO CARMO", "path": "M 474.4,418.6 L 466.4,428.3 L 463.3,428.6 L 458.9,424.9 L 460.8,421.3 L 458.5,420.2 L 459.6,418.1 L 455.2,420.8 L 447.0,414.7 L 428.7,412.9 L 408.8,398.9 L 396.6,396.8 L 388.4,385.4 L 396.2,379.7 L 402.3,369.7 L 403.5,360.5 L 410.1,350.9 L 415.2,353.2 L 427.0,348.8 L 428.6,328.6 L 435.3,327.8 L 443.2,320.0 L 448.0,318.8 L 456.8,301.0 L 459.0,300.5 L 485.8,316.3 L 498.6,316.7 L 499.3,327.9 L 495.5,351.4 L 508.5,387.5 L 505.9,396.3 L 506.9,405.6 L 502.6,414.7 L 474.4,418.6 Z", "cx": 457.1, "cy": 369.2, "zl": true, "faturamento": 401592.77, "itens": 1251, "clientes": 889, "bairros": [{"nome": "Parque do Carmo", "exact": true, "faturamento": 401592.77}]}, {"nome": "JOSE BONIFACIO", "path": "M 556.0,270.8 L 547.8,291.1 L 552.6,308.9 L 546.2,329.0 L 554.2,337.0 L 564.1,338.3 L 554.6,359.3 L 562.4,368.4 L 567.5,370.4 L 569.3,368.7 L 569.5,372.1 L 572.9,374.6 L 576.4,397.3 L 575.2,403.9 L 568.4,414.6 L 563.0,412.7 L 539.2,420.2 L 536.6,417.8 L 534.5,419.6 L 522.8,415.5 L 518.8,416.7 L 512.3,410.8 L 507.1,412.3 L 506.7,415.7 L 502.6,414.7 L 506.9,405.6 L 505.9,396.5 L 508.4,386.8 L 495.5,351.4 L 499.3,327.9 L 498.6,316.7 L 501.0,316.5 L 501.7,312.2 L 500.2,288.8 L 515.9,279.9 L 515.0,271.8 L 519.0,263.7 L 540.5,254.3 L 556.0,270.8 Z", "cx": 532.2, "cy": 346.2, "zl": true, "faturamento": 378675.7, "itens": 1305, "clientes": 949, "bairros": [{"nome": "José Bonifácio", "exact": true, "faturamento": 378675.7}]}, {"nome": "ITAQUERA", "path": "M 540.5,254.3 L 519.0,263.7 L 515.0,271.8 L 515.9,279.9 L 500.2,288.8 L 501.0,316.5 L 485.8,316.3 L 464.7,303.0 L 456.8,301.0 L 455.6,296.0 L 435.1,300.4 L 419.0,299.9 L 424.2,285.7 L 429.2,280.5 L 431.1,271.3 L 426.9,263.9 L 431.2,251.7 L 424.3,209.9 L 429.0,215.6 L 437.3,216.9 L 445.6,207.8 L 476.4,205.8 L 485.0,202.4 L 504.8,200.7 L 503.9,219.7 L 505.9,225.3 L 500.3,233.3 L 509.9,231.8 L 518.0,234.0 L 527.8,230.9 L 533.0,235.0 L 540.5,254.3 Z", "cx": 474.5, "cy": 256.0, "zl": true, "faturamento": 357298.36, "itens": 1246, "clientes": 908, "bairros": [{"nome": "Itaquera", "exact": true, "faturamento": 357298.36}]}], "viewbox_inset": [220, 220], "viewbox_zoom": [780, 640]};
+
+const DIST_DISPLAY = {"AGUA RASA": "Água Rasa", "PONTE RASA": "Ponte Rasa", "PARQUE DO CARMO": "Parque do Carmo", "VILA MATILDE": "Vila Matilde", "SAO MATEUS": "São Mateus", "VILA PRUDENTE": "Vila Prudente", "GUAIANASES": "Guaianases", "CIDADE LIDER": "Cidade Líder", "VILA CURUCA": "Vila Curuçá", "SAO MIGUEL": "São Miguel Paulista", "JARDIM HELENA": "Jardim Helena", "ITAIM PAULISTA": "Itaim Paulista", "JOSE BONIFACIO": "José Bonifácio", "ERMELINO MATARAZZO": "Ermelino Matarazzo", "IGUATEMI": "Iguatemi", "TATUAPE": "Tatuapé", "LAJEADO": "Lajeado", "MOOCA": "Mooca", "SAO LUCAS": "São Lucas", "ITAQUERA": "Itaquera", "ARICANDUVA": "Aricanduva", "BELEM": "Belém", "CARRAO": "Carrão", "ARTUR ALVIM": "Artur Alvim", "SAPOPEMBA": "Sapopemba", "CANGAIBA": "Cangaíba", "PENHA": "Penha", "VILA JACUI": "Vila Jacuí", "VILA FORMOSA": "Vila Formosa", "SAO RAFAEL": "São Rafael"};
+function distDisplayName(raw){
+  if (DIST_DISPLAY[raw]) return DIST_DISPLAY[raw];
+  return raw.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+}
+
+const MESES_ABREV = {Janeiro:'Jan', Fevereiro:'Fev', Março:'Mar', Abril:'Abr', Maio:'Mai', Junho:'Jun', Julho:'Jul', Agosto:'Ago', Setembro:'Set', Outubro:'Out', Novembro:'Nov', Dezembro:'Dez'};
+
+function fmtBRLFull(v){ return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+function fmtBRL0(v){ return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0}); }
+function fmtBRLCompact(v){
+  const abs = Math.abs(v);
+  if (abs >= 1e6) return 'R$ ' + (v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' mi';
+  if (abs >= 1e3) return 'R$ ' + (v/1e3).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' mil';
+  return fmtBRLFull(v);
+}
+function fmtNum(v){ return v.toLocaleString('pt-BR'); }
+
+// ---------- tooltip ----------
+const tt = document.getElementById('tt');
+function showTT(evt, html){
+  tt.innerHTML = html;
+  tt.style.left = evt.clientX + 'px';
+  tt.style.top = evt.clientY + 'px';
+  tt.classList.add('show');
+}
+function moveTT(evt){
+  tt.style.left = evt.clientX + 'px';
+  tt.style.top = evt.clientY + 'px';
+}
+function hideTT(){ tt.classList.remove('show'); }
+
+// ---------- KPI row ----------
+(function renderKPIs(){
+  const k = DATA.kpis;
+  const items = [
+    {label:'Faturamento total', value: fmtBRLCompact(k.total_faturamento), sub: fmtBRLFull(k.total_faturamento)},
+    {label:'Clientes únicos', value: fmtNum(k.total_clientes), sub: 'ao longo dos 12 meses'},
+    {label:'Itens comprados', value: fmtNum(k.total_itens), sub: 'linhas de pedido na base'},
+    {label:'Bairros atendidos', value: fmtNum(k.total_bairros), sub: 'toda a Zona Leste mapeada'},
+    {label:'Ticket médio por item', value: fmtBRLFull(k.ticket_medio_item), sub: 'valor médio por compra'},
+    {label:'Gasto médio / cliente', value: fmtBRL0(k.gasto_medio_cliente), sub: 'acumulado no ano'},
+  ];
+  const row = document.getElementById('kpi-row');
+  row.innerHTML = items.map(it => `
+    <div class="kpi">
+      <p class="kpi-label">${it.label}</p>
+      <div class="kpi-value" title="${it.sub}">${it.value}</div>
+      <p class="kpi-sub">${it.sub}</p>
+    </div>
+  `).join('');
+})();
+
+// ---------- ranked bar list ----------
+function renderRankedBars(containerId, items, opts){
+  const { labelKey, valueKey, subKey, color, formatValue, topN } = opts;
+  const data = items.slice(0, topN || items.length);
+  const max = Math.max(...data.map(d => d[valueKey]));
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map((d, i) => {
+    const pct = (d[valueKey] / max * 100).toFixed(1);
+    return `
+    <div class="rb-row ${i===0?'top':''}" data-i="${i}">
+      <div class="rb-label" title="${d[labelKey]}">${d[labelKey]}</div>
+      <div class="rb-track"><div class="rb-fill" style="width:${pct}%; background:${color};"></div></div>
+      <div class="rb-value">${formatValue(d[valueKey])}</div>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.rb-row').forEach((rowEl, i) => {
+    const d = data[i];
+    rowEl.addEventListener('mousemove', e => {
+      const subLine = subKey ? `<div class="tt-sub">${subKey(d)}</div>` : '';
+      showTT(e, `<b>${d[labelKey]}</b><br>${formatValue(d[valueKey])}${subLine}`);
+    });
+    rowEl.addEventListener('mouseleave', hideTT);
+  });
+}
+
+renderRankedBars('bairros-chart', DATA.bairros, {
+  labelKey: 'bairro', valueKey: 'faturamento', color: 'var(--blue)', topN: 12,
+  formatValue: fmtBRLCompact,
+  subKey: d => `Ticket médio ${fmtBRLFull(d.ticket_medio)} · ${fmtNum(d.clientes)} clientes`
+});
+
+renderRankedBars('produtos-chart', DATA.top_produtos, {
+  labelKey: 'produto', valueKey: 'qtd', color: 'var(--aqua)', topN: 15,
+  formatValue: v => fmtNum(v) + 'x',
+  subKey: d => `Faturamento ${fmtBRLFull(d.faturamento)}`
+});
+
+(function(){
+  const depts = DATA.departamentos.slice().sort((a,b) => b.faturamento - a.faturamento);
+  const top8 = depts.slice(0, 8);
+  const restSum = depts.slice(8).reduce((s,d) => s + d.faturamento, 0);
+  const restQtd = depts.slice(8).reduce((s,d) => s + d.qtd, 0);
+  const chartData = top8.concat([{departamento:'Outras categorias', faturamento: restSum, qtd: restQtd}]);
+  renderRankedBars('dept-chart', chartData, {
+    labelKey: 'departamento', valueKey: 'faturamento', color: 'var(--orange)', topN: 9,
+    formatValue: fmtBRLCompact,
+    subKey: d => `${fmtNum(d.qtd)} itens vendidos`
+  });
+})();
+
+// ---------- sortable / searchable tables ----------
+function makeTable(tableId, columns, rows, opts){
+  opts = opts || {};
+  let sortKey = opts.sortKey || columns[0].key;
+  let sortDir = opts.sortDir || 'desc';
+  let filterText = '';
+  const tableEl = document.getElementById(tableId);
+  const countEl = opts.countId ? document.getElementById(opts.countId) : null;
+
+  function render(){
+    let data = rows.filter(r => !filterText || String(r[columns[0].key]).toLowerCase().includes(filterText));
+    data = data.slice().sort((a,b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      const cmp = typeof av === 'string' ? av.localeCompare(bv, 'pt-BR') : av - bv;
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+    if (countEl) countEl.textContent = data.length + (data.length === rows.length ? ' registros' : ` de ${rows.length}`);
+    const thead = `<thead><tr>${columns.map(c => `
+      <th data-key="${c.key}">${c.label}${sortKey===c.key ? `<span class="arrow">${sortDir==='asc'?'▲':'▼'}</span>` : ''}</th>
+    `).join('')}</tr></thead>`;
+    const tbody = `<tbody>${data.map(r => `<tr>${columns.map(c => `<td>${c.format ? c.format(r[c.key], r) : r[c.key]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    tableEl.innerHTML = thead + tbody;
+    tableEl.querySelectorAll('th').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+        else { sortKey = key; sortDir = 'desc'; }
+        render();
+      });
+    });
+  }
+  render();
+  if (opts.searchId){
+    document.getElementById(opts.searchId).addEventListener('input', (e) => {
+      filterText = e.target.value.toLowerCase();
+      render();
+    });
+  }
+}
+
+makeTable('bairros-table', [
+  {key:'bairro', label:'Bairro'},
+  {key:'faturamento', label:'Faturamento', format: fmtBRL0},
+  {key:'ticket_medio', label:'Ticket médio', format: fmtBRLFull},
+  {key:'clientes', label:'Clientes', format: fmtNum},
+  {key:'itens', label:'Itens', format: fmtNum},
+], DATA.bairros, {sortKey:'faturamento', sortDir:'desc', searchId:'bairros-search', countId:'bairros-count'});
+
+makeTable('dept-table', [
+  {key:'departamento', label:'Categoria'},
+  {key:'faturamento', label:'Faturamento', format: fmtBRL0},
+  {key:'qtd', label:'Itens vendidos', format: fmtNum},
+], DATA.departamentos, {sortKey:'faturamento', sortDir:'desc', searchId:'dept-search', countId:'dept-count'});
+
+// ---------- monthly line chart ----------
+(function renderLineChart(){
+  const data = DATA.faturamento_mensal;
+  const W = 640, H = 220, padL = 54, padR = 16, padT = 16, padB = 28;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const max = Math.max(...data.map(d => d.valor));
+  const min = 0;
+  const x = i => padL + (innerW * i) / (data.length - 1);
+  const y = v => padT + innerH - (innerH * (v - min)) / (max - min);
+
+  const ticks = 4;
+  let gridLines = '';
+  let axisLabels = '';
+  for (let t = 0; t <= ticks; t++){
+    const v = (max / ticks) * t;
+    const yy = y(v);
+    gridLines += `<line class="grid-line" x1="${padL}" x2="${W-padR}" y1="${yy}" y2="${yy}" />`;
+    axisLabels += `<text class="axis-label" x="${padL - 8}" y="${yy + 3}" text-anchor="end">${fmtBRLCompact(v)}</text>`;
+  }
+
+  let xLabels = '';
+  data.forEach((d, i) => {
+    if (i % 2 === 0 || i === data.length - 1){
+      xLabels += `<text class="axis-label" x="${x(i)}" y="${H - 6}" text-anchor="middle">${MESES_ABREV[d.mes]}</text>`;
+    }
+  });
+
+  const linePts = data.map((d,i) => `${x(i)},${y(d.valor)}`).join(' ');
+  const areaPts = `${padL},${y(0)} ` + linePts + ` ${x(data.length-1)},${y(0)}`;
+
+  const maxIdx = data.reduce((best,d,i,arr) => d.valor > arr[best].valor ? i : best, 0);
+  const lastIdx = data.length - 1;
+
+  let markers = '';
+  data.forEach((d,i) => {
+    if (i === maxIdx || i === lastIdx){
+      markers += `<circle cx="${x(i)}" cy="${y(d.valor)}" r="4" fill="var(--blue)" stroke="var(--surface)" stroke-width="2" />`;
+      markers += `<text class="axis-label" x="${x(i)}" y="${y(d.valor) - 10}" text-anchor="middle" style="fill:var(--ink); font-weight:600;">${fmtBRLCompact(d.valor)}</text>`;
+    }
+  });
+
+  let hoverDots = '';
+  data.forEach((d,i) => {
+    hoverDots += `<rect class="hover-col" data-i="${i}" x="${x(i) - (innerW/(data.length-1))/2}" y="${padT}" width="${innerW/(data.length-1)}" height="${innerH}" fill="transparent" />`;
+  });
+
+  const svg = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      ${gridLines}
+      <line class="baseline-line" x1="${padL}" x2="${W-padR}" y1="${y(0)}" y2="${y(0)}" />
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="var(--blue)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon points="${areaPts}" fill="url(#areaGrad)" />
+      <polyline points="${linePts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      ${markers}
+      ${axisLabels}
+      ${xLabels}
+      <g id="crosshair" style="opacity:0;">
+        <line x1="0" y1="${padT}" x2="0" y2="${padT+innerH}" class="grid-line" stroke-dasharray="2,2" />
+        <circle r="5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2" />
+      </g>
+      ${hoverDots}
+    </svg>
+  `;
+  const container = document.getElementById('line-chart');
+  container.innerHTML = svg;
+
+  const svgEl = container.querySelector('svg');
+  const crosshair = container.querySelector('#crosshair');
+  const crosshairLine = crosshair.querySelector('line');
+  const crosshairDot = crosshair.querySelector('circle');
+
+  container.querySelectorAll('.hover-col').forEach(rect => {
+    const i = +rect.dataset.i;
+    const d = data[i];
+    rect.addEventListener('mouseenter', e => {
+      crosshair.style.opacity = '1';
+      crosshairLine.setAttribute('x1', x(i)); crosshairLine.setAttribute('x2', x(i));
+      crosshairDot.setAttribute('cx', x(i)); crosshairDot.setAttribute('cy', y(d.valor));
+      showTT(e, `<b>${d.mes}</b><br>${fmtBRLFull(d.valor)}`);
+    });
+    rect.addEventListener('mousemove', moveTT);
+    rect.addEventListener('mouseleave', () => { crosshair.style.opacity = '0'; hideTT(); });
+  });
+})();
+
+// ---------- monthly item-count columns ----------
+(function renderColChart(){
+  const data = DATA.itens_mensal;
+  const max = Math.max(...data.map(d => d.qtd));
+  const peakIdx = data.reduce((best,d,i,arr) => d.qtd > arr[best].qtd ? i : best, 0);
+  const el = document.getElementById('col-chart');
+  el.innerHTML = data.map((d,i) => `
+    <div class="col-bar-wrap" data-i="${i}">
+      <div class="col-bar ${i===peakIdx?'peak':''}" style="height:${(d.qtd/max*100).toFixed(1)}%;"></div>
+      <div class="col-label">${MESES_ABREV[d.mes]}</div>
+    </div>
+  `).join('');
+  el.querySelectorAll('.col-bar-wrap').forEach((wrap,i) => {
+    const d = data[i];
+    wrap.addEventListener('mousemove', e => showTT(e, `<b>${d.mes}</b><br>${fmtNum(d.qtd)} itens`));
+    wrap.addEventListener('mouseleave', hideTT);
+  });
+})();
+
+// ---------- heatmap (numeric grid, amarelo-claro -> ocre) ----------
+(function renderHeatmap(){
+  const cells = DATA.heatmap;
+  const byKey = {};
+  cells.forEach(c => byKey[c.dia+'-'+c.hora] = c.qtd);
+  const maxV = Math.max(...cells.map(c => c.qtd));
+
+  const ochreStops = ['#fff3bd','#f7de8a','#ebbb4d','#d89a2e','#b9791e'];
+  function hexToRgb(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  const ochreRgb = ochreStops.map(hexToRgb);
+  function ochreFor(v){
+    const t = Math.max(0, Math.min(1, v / maxV));
+    const scaled = t * (ochreRgb.length - 1);
+    const i0 = Math.floor(scaled), i1 = Math.min(ochreRgb.length - 1, i0 + 1);
+    const f = scaled - i0;
+    const c0 = ochreRgb[i0], c1 = ochreRgb[i1];
+    const r = Math.round(c0[0] + (c1[0]-c0[0])*f);
+    const g = Math.round(c0[1] + (c1[1]-c0[1])*f);
+    const b = Math.round(c0[2] + (c1[2]-c0[2])*f);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  let html = '<div class="hm-corner"></div>';
+  for (let h = 0; h < 24; h++){
+    html += `<div class="hm-hour-label">${h}h</div>`;
+  }
+  for (let d = 0; d < 7; d++){
+    html += `<div class="hm-day-label">Dia ${d}</div>`;
+    for (let h = 0; h < 24; h++){
+      const v = byKey[d+'-'+h] || 0;
+      html += `<div class="hm-cell" data-d="${d}" data-h="${h}" data-v="${v}" style="background:${ochreFor(v)};">${fmtNum(v)}</div>`;
+    }
+  }
+  const el = document.getElementById('heatmap');
+  el.innerHTML = html;
+  el.querySelectorAll('.hm-cell').forEach(cell => {
+    cell.addEventListener('mousemove', e => {
+      showTT(e, `<b>Dia ${cell.dataset.d} · ${cell.dataset.h}h</b><br>${fmtNum(+cell.dataset.v)} compras`);
+    });
+    cell.addEventListener('mouseleave', hideTT);
+  });
+})();
+
+// ---------- geographic map ----------
+(function renderMap(){
+  const seqStops = ['#c5d6d2','#99beb4','#64af9b','#37987e','#17745b','#0a5f48','#024533'];
+  function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  const rgbStops = seqStops.map(hexToRgb);
+  function colorFor(t){
+    t = Math.max(0, Math.min(1, t));
+    const scaled = t * (rgbStops.length - 1);
+    const i0 = Math.floor(scaled), i1 = Math.min(rgbStops.length - 1, i0 + 1);
+    const f = scaled - i0;
+    const c0 = rgbStops[i0], c1 = rgbStops[i1];
+    const r = Math.round(c0[0] + (c1[0]-c0[0])*f);
+    const g = Math.round(c0[1] + (c1[1]-c0[1])*f);
+    const b = Math.round(c0[2] + (c1[2]-c0[2])*f);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const zoom = MAP_DATA.zoom;
+  const zl = zoom.filter(d => d.zl);
+  const maxFat = Math.max(...zl.map(d => d.faturamento));
+  const minFat = Math.min(...zl.map(d => d.faturamento));
+  const top5 = zl.slice().sort((a,b) => b.faturamento - a.faturamento).slice(0,5);
+  const top5Names = new Set(top5.map(d => d.nome));
+
+  function tooltipFor(d){
+    if (!d.zl){
+      return `<b>${distDisplayName(d.nome)}</b><br><span class="tt-sub">Fora da Zona Leste analisada</span>`;
+    }
+    const items = d.bairros.map(b => `<li>${b.nome}${b.exact ? '' : ' <span style="opacity:.7">(aprox.)</span>'}</li>`).join('');
+    return `<b>${distDisplayName(d.nome)}</b><br>${fmtBRLFull(d.faturamento)} · ${fmtNum(d.clientes)} clientes<ul class="map-tt-list">${items}</ul>`;
+  }
+
+  const svgParts = zoom.map(d => {
+    let fill = 'var(--surface-2)';
+    let cls = 'map-district';
+    if (d.zl){
+      const t = (d.faturamento - minFat) / (maxFat - minFat || 1);
+      fill = colorFor(t);
+      cls += top5Names.has(d.nome) ? ' top5' : '';
+    } else {
+      cls += ' out-of-scope';
+    }
+    return `<path class="${cls}" data-name="${d.nome}" d="${d.path}" fill="${fill}"></path>`;
+  }).join('');
+
+  const badgeParts = top5.map((d,i) => `
+    <g class="map-badge" transform="translate(${d.cx},${d.cy})">
+      <circle r="11"></circle>
+      <text y="0.5">${i+1}°</text>
+    </g>
+  `).join('');
+
+  const svgEl = document.getElementById('map-svg');
+  svgEl.innerHTML = svgParts + badgeParts;
+
+  svgEl.querySelectorAll('.map-district').forEach(path => {
+    const d = zoom.find(z => z.nome === path.dataset.name);
+    path.addEventListener('mousemove', e => showTT(e, tooltipFor(d)));
+    path.addEventListener('mouseleave', hideTT);
+  });
+
+  // inset locator
+  const insetSvg = document.getElementById('map-inset');
+  insetSvg.innerHTML = MAP_DATA.inset.map(d =>
+    `<path d="${d.path}" fill="${d.zl ? 'var(--blue)' : 'var(--surface-2)'}" stroke="var(--surface)" stroke-width="0.4"></path>`
+  ).join('');
+
+  // side panel: top 5 list
+  const top5El = document.getElementById('map-top5');
+  top5El.innerHTML = top5.map((d,i) => `
+    <div class="map-top5-row">
+      <div class="map-top5-rank">${i+1}°</div>
+      <div class="map-top5-name" title="${distDisplayName(d.nome)}">${distDisplayName(d.nome)}</div>
+      <div class="map-top5-value">${fmtBRLCompact(d.faturamento)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('map-legend-min').textContent = fmtBRLCompact(minFat);
+  document.getElementById('map-legend-max').textContent = fmtBRLCompact(maxFat);
+})();
+
+// ---------- top clientes leaderboard ----------
+(function renderLeaderboard(){
+  const data = DATA.top_clientes;
+  const el = document.getElementById('clientes-leader');
+  el.innerHTML = data.map((d,i) => `
+    <div class="leader-row">
+      <div class="leader-rank">${i+1}</div>
+      <div class="leader-name">${d.cliente}</div>
+      <div class="leader-value">${fmtBRLFull(d.gasto)}<span class="leader-items">${d.itens}x</span></div>
+    </div>
+  `).join('');
+})();
+
+// ---------- spend distribution (ordinal) ----------
+(function renderHist(){
+  const data = DATA.distribuicao_gasto;
+  const max = Math.max(...data.map(d => d.clientes));
+  const stopsLight = ['#b0c9c3','#99beb4','#64af9b','#4aa78e','#26876d','#17745b','#024533'];
+  const el = document.getElementById('hist-chart');
+  el.innerHTML = data.map((d,i) => `
+    <div class="hist-bar-wrap" data-i="${i}">
+      <div class="hist-value">${fmtNum(d.clientes)}</div>
+      <div class="hist-bar" style="height:${(d.clientes/max*100).toFixed(1)}%; background:${stopsLight[i]};"></div>
+      <div class="hist-label">${d.faixa}</div>
+    </div>
+  `).join('');
+  el.querySelectorAll('.hist-bar-wrap').forEach((wrap,i) => {
+    const d = data[i];
+    wrap.addEventListener('mousemove', e => showTT(e, `<b>R$ ${d.faixa}</b><br>${fmtNum(d.clientes)} clientes`));
+    wrap.addEventListener('mouseleave', hideTT);
+  });
+})();
+</script>
